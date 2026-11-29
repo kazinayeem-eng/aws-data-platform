@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h3 align="center">One repository. Many AWS projects. Every change through a pull request.</h3>
+<h3 align="center">The AWS setup the free tier never showed you,<br>and AI agents that fix a broken data pipeline before breakfast.</h3>
 
 <p align="center">
   <a href="https://github.com/kazinayeem-eng/aws-data-platform/actions/workflows/deploy-sample.yml"><img alt="Deploy sample workflow status" src="https://img.shields.io/github/actions/workflow/status/kazinayeem-eng/aws-data-platform/deploy-sample.yml?branch=main&label=deploy%20sample&logo=githubactions&logoColor=white&style=flat-square"></a>
@@ -19,101 +19,73 @@
 </p>
 
 <p align="center">
-  <a href="#projects"><b>Projects</b></a> ·
-  <a href="#how-a-change-reaches-aws"><b>How a change ships</b></a> ·
+  <a href="#build-your-own"><b>Build your own</b></a> ·
   <a href="#the-platform"><b>The platform</b></a> ·
+  <a href="#how-a-change-ships"><b>How a change ships</b></a> ·
+  <a href="#agentic-pipeline-assurance-apa"><b>The AI project</b></a> ·
+  <a href="#what-youll-learn"><b>What you'll learn</b></a> ·
   <a href="#add-a-project"><b>Add a project</b></a> ·
-  <a href="#rules"><b>Rules</b></a> ·
-  <a href="#docs"><b>Docs</b></a>
+  <a href="#further-reading"><b>Docs</b></a>
 </p>
 
-This repository holds the AWS infrastructure for a set of data and AI projects. Each project lives in its own folder, with its own CloudFormation stacks and its own deploy workflow. A pull request previews exactly what it would change in dev and prod. A merge deploys to dev, then to prod after one approval. No AWS keys are stored anywhere.
+So you watched the tutorials. Did the courses. Got AWS certified. And then, heck, you even cracked the interview and landed a job where AWS is most of the work.
 
-## At a glance
+Day one, your lead asks you to sign in to dev and create an S3 bucket. Easy. You've made about forty of those.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">🔐&nbsp;<b>No keys to leak</b><br>GitHub signs in with OIDC and people sign in with MFA, so there is nothing long-lived to steal.</td>
-    <td width="50%" valign="top">👀&nbsp;<b>See it before it ships</b><br>A pull request shows the change set CloudFormation would run in dev and in prod, for each project it touches.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">✋&nbsp;<b>You approve prod</b><br>A merge deploys to dev straight away. Prod waits until you approve.</td>
-    <td width="50%" valign="top">🧩&nbsp;<b>Projects stay apart</b><br>Each project has its own folder, stacks and workflow, so a change to one never redeploys another.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">🛡️&nbsp;<b>Guardrails at every layer</b><br>Service control policies on the accounts, a permissions boundary on every role a stack creates, and policy rules on every template.</td>
-    <td width="50%" valign="top">💸&nbsp;<b>A $5 brake</b><br>Budget alerts at 50%, 80% and 100%. At $5 of actual spend, dev and prod freeze.</td>
-  </tr>
-</table>
+Then you see the sign-in page. It looks nothing like the one from the course. There's a portal. There's a list of accounts you've never heard of, each with its own list of roles, and not one of them says root. And when you finally find S3, a teammate leans over: *"Oh, we don't click around in the console here. Just open a PR."*
 
-## Projects
+Uh oh.
 
-Each project lives in `projects/<project>/`, deploys through its own workflow, and never touches another project's stacks.
+You read about AWS Organizations once, the night before the exam. You never got to use it, because the free tier gave you one account and you were the root user of it.
 
-<!-- To add a project: add a row to this table, then a "### <Project name>" section below, like the APA one. -->
+Week three, the nightly data load falls over at 02:14. At stand-up someone asks, *"Can't we just get an AI agent to fix these?"* Every head turns to you. You built an agent once, in a weekend tutorial. It checked the weather. You would not let it near a production table.
 
-| Project | What it does |
-|:--|:--|
-| [**Agentic Pipeline Assurance**](#agentic-pipeline-assurance-apa) | AI agents find, fix and prove a broken nightly data load, and wait for a person before anything touches live data |
+**This repo is for both of those moments.** It comes in two parts:
 
-> [!TIP]
-> `projects/sample` is the starter project: one hardened S3 bucket per environment. It proves the pipeline works end to end, and it is the pattern to follow when you [add a project](#add-a-project).
+1. **The platform.** How companies set up AWS, more or less: several accounts in one Organization, single sign-on, guardrails that even admins can't argue with, and a pipeline that ships every change through a pull request.
+2. **The projects you build on it.** The first big one is [Agentic Pipeline Assurance](#agentic-pipeline-assurance-apa), a data pipeline that heals itself. Almost. When the nightly load breaks, a team of AI agents finds the cause, fixes it in a test copy and proves the fix, then waits for a human to say yes. Building it teaches the agent skills the tutorials skip: tools and MCP, RAG and memory, guardrails, human approval, evals and multi-agent orchestration.
 
-### Agentic Pipeline Assurance (APA)
+You [build both yourself](#build-your-own), step by step, on your own AWS account. The budget is $5 a month, and if spend ever gets there, a brake freezes dev and prod.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/apa-card-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/apa-card-light.svg">
-    <img alt="APA: the nightly load fails at 02:14. Briefed by the Orchestrator, the Detector, Diagnoser, Fixer and Verifier find the cause, fix it in a test copy and check it. You approve once, and the dashboard is correct by 08:00." src="docs/assets/apa-card-light.svg" width="100%">
-  </picture>
-</p>
+## Is this for you?
 
-At 02:14 the nightly customer load fails: the upstream file has renamed `cust_status` to `customer_status`, and the dashboard must be correct by 08:00. APA is a team of AI agents that handles this kind of failure the way a careful on-call engineer would, and stops for a person before changing anything live.
+**Yes, if** you know your way around the AWS console, maybe have a cert or two, and want to see how the pieces fit together before anyone hands you the keys to prod. (Figuratively. There are no keys here. You'll see.)
 
-| Agent | Its job |
-|:--|:--|
-| **Orchestrator** | Briefs each specialist and checks every handoff before passing the work on |
-| **Detector** | Finds what failed and where, from the job logs and the table schema |
-| **Diagnoser** | Explains why, with evidence: it searches the runbook and the data contract (RAG) and recalls lessons from past incidents (memory) |
-| **Fixer** | Builds the fix in a test copy of the table. It cannot write to the live table: a hook, the tool server and the database role each block it |
-| **Verifier** | Runs four checks on the test copy, and runs them again on live after the swap |
+**Also yes, if** you've built an AI agent in a tutorial and want to know what it takes to trust one with real data: tools it can't misuse, guardrails it can't talk its way past, evals that prove it works, and a human who gets the final say.
 
-You get one email with the evidence, and nothing changes in live until you approve it. Then the test copy is swapped in and the dashboard is republished. The approval link works once, and if nobody approves within 30 minutes, the live table stays untouched.
+**No, if** you want a production landing zone to deploy and forget. This is a learning setup run by one person. It skips GuardDuty, AWS Config, Security Hub and a log archive account, because they cost money or accounts it doesn't need yet ([D11](docs/decisions.md#d11-not-now-guardduty-aws-config-security-hub-a-log-archive-account)). It skips AWS Control Tower too: Control Tower builds a similar foundation for you, but it switches on AWS Config, and Config bills for every change it records.
 
-<p>
-  <img alt="Strands Agents" src="https://img.shields.io/badge/Strands%20Agents-232F3E?style=flat-square">
-  <img alt="Amazon Bedrock, Nova Micro" src="https://img.shields.io/badge/Amazon%20Bedrock-Nova%20Micro-01A88D?style=flat-square">
-  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-tool%20servers-1F2328?style=flat-square&logo=modelcontextprotocol&logoColor=white">
-  <img alt="AWS Step Functions" src="https://img.shields.io/badge/Step%20Functions-E7157B?style=flat-square">
-  <img alt="PostgreSQL with pgvector" src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white">
-  <img alt="Amazon DynamoDB" src="https://img.shields.io/badge/DynamoDB-C925D1?style=flat-square">
-  <img alt="OpenTelemetry and X-Ray" src="https://img.shields.io/badge/OpenTelemetry-X--Ray-425CC7?style=flat-square&logo=opentelemetry&logoColor=white">
-</p>
+Every gap like that is written down in [accepted risks](docs/accepted-risks.md), with the reason and when to close it. Knowing exactly what you left out, and why, turns out to be a very enterprise thing to do.
 
-**Where it runs.** While it is being built (Phases 1 to 7), the agents run on a Mac and use real AWS services: Step Functions, Bedrock, S3 and DynamoDB. Phase 8 deploys the same code as Lambda functions for a one-day cloud demo, then switches it off. The whole build stays under the platform's $5 monthly budget.
+## Build your own
 
-<details>
-<summary><b>The build plan: nine phases, about 20 weeks at 2 to 3 hours a week</b></summary>
-<br>
+Two guides, in this order. Nothing in them builds itself: every step says what to do, why, and how to know it worked, and you type every command.
 
-Each phase ends with a gate: a short checklist that must pass before the next phase starts.
+1. **[The setup guide](docs/Agentic_AI_Pipeline/0_Repo_Setup.html) builds the platform.** Three accounts, single sign-on, guardrails, the budget brake, and your first pull request deploying to prod. Do sections 2 to 8 in order. It costs close to nothing: Organizations, Identity Center, SCPs and CloudFormation are free, and the buckets and audit logs cost cents a month.
+2. **[The learning guide](docs/Agentic_AI_Pipeline/3_Guide_Agentic_AI_Pipeline.html) builds APA on top**, one phase at a time. Allow about 20 weeks at 2 to 3 hours a week, and about $1 to $3 a month while you build, mostly in Bedrock tokens. The [build plan](docs/Agentic_AI_Pipeline/2_Plan_Agentic_AI_Pipeline.html) beside it explains every decision.
 
-| Phase | What it adds | Time |
-|:--:|:--|:--:|
-| 0 | Foundations: tools, repo, roles, three spikes and a hello-world deploy | 1 week |
-| 1 | The pipeline, no agents: make the nightly load fail properly | 2 weeks |
-| 2 | The first agent: the Detector, MCP tools and the agent loop | 2 weeks |
-| 3 | The Diagnoser: RAG, memory and grounding | 2 weeks |
-| 4 | The Fixer: sandbox, guardrails, policy, identity and approval | 4 weeks |
-| 5 | The Verifier and the eval set: proof instead of "it worked" | 2 weeks |
-| 6 | The Orchestrator: four specialists become a team | 2 weeks |
-| 7 | Observability, protocols and a comparison of two models | 3 weeks |
-| 8 | Ship it: the cloud demo, the portfolio, and switching off | 2 weeks |
+- **What you need:** a Mac (the setup guide also works in WSL2 on Windows), a GitHub account, a password manager and an email inbox for the AWS accounts.
+- **How to open them:** GitHub shows `.html` files as code, so clone the repo and open the guides in your browser. The setup guide remembers which steps you've ticked off, and once you type in your own account IDs, every command on the page uses them.
+- **About that $5:** it's a ceiling, not a target.
 
-</details>
+## The platform
 
-## How a change reaches AWS
+### Free tier vs. day one
+
+Most of what trips you up on day one isn't a new service. It's everything wrapped around the services you already know.
+
+| On the free tier | On day one at work | In this repo |
+|:--|:--|:--|
+| You sign in as root, or as an IAM user with an access key | You sign in once, with MFA, then pick an account and a role from a list | IAM Identity Center · [D2](docs/decisions.md#d2-people-sign-in-with-iam-identity-center) |
+| Everything lives in one account | Lots of accounts in one Organization, and dev can't reach prod | Management, dev and prod accounts · [D1](docs/decisions.md#d1-three-aws-accounts-in-one-organization) |
+| You're the admin, so everything's allowed | Some things are off limits to everyone, admins included | Service control policies and a permissions boundary · [D6](docs/decisions.md#d6-roles-created-by-stacks-must-carry-a-permissions-boundary) |
+| You click **Create bucket** | You open a pull request, read the preview, and someone approves prod | CloudFormation change sets, run by GitHub Actions · [D4](docs/decisions.md#d4-cloudformation-with-change-sets-run-by-a-script-in-the-repository) |
+| Your CI keeps an access key in its secrets | Nothing keeps a key. CI borrows a short-lived token for each run | GitHub OIDC · [D3](docs/decisions.md#d3-github-signs-in-with-oidc-one-role-per-purpose) |
+| You find out what it cost when the bill arrives | Budgets, alerts, and a finance team with questions | A $5 budget with an automatic brake · [D10](docs/decisions.md#d10-a-5-monthly-cost-ceiling-with-an-automatic-brake) |
+
+### How a change ships
+
+Remember that S3 bucket from day one? Here you'd add it to a template and open a pull request. Nobody clicks around in the console. This is the whole trip:
 
 ```mermaid
 %%{init: {"sequence": {"mirrorActors": false}}}%%
@@ -135,14 +107,14 @@ sequenceDiagram
   GH->>Prod: deploy role: apply the change set
 ```
 
-1. **Branch and pull request.** `main` is protected, so every change starts on a branch and lands as one squash merge.
-2. **Checks.** `cfn-lint` and the Guard rules check every template, `actionlint` and `zizmor` check the workflows, and `shellcheck` and `tests/pipeline-test.sh` check the scripts.
-3. **Preview.** For each project the pull request touches, the plan role asks CloudFormation for a change set in dev and in prod, so you see exactly what would be added, changed or replaced. A change under `scripts/`, `bootstrap/` or `.github/` previews every project. A Markdown-only change previews nothing.
-4. **Deploy.** The merge runs that project's own workflow. It deploys to dev, then waits for you to approve the `prod` environment before deploying there.
+1. **Branch, then pull request.** `main` is protected, so every change starts on a branch and lands as one squash merge. Yes, even yours.
+2. **Robots check your homework.** `cfn-lint` and the Guard rules read every template, `actionlint` and `zizmor` read the workflows, and `shellcheck` and `tests/pipeline-test.sh` look after the scripts.
+3. **You see the preview.** For each project the pull request touches, the plan role asks CloudFormation for a change set in dev and in prod. The `Preview dev` and `Preview prod` checks show exactly what would be added, changed or replaced, before anything is. A change under `scripts/`, `bootstrap/` or `.github/` previews every project. A Markdown-only change, like a fix to this README, previews nothing.
+4. **Merge, and it ships.** The merge runs that project's own workflow. Dev deploys straight away. Prod waits until you approve the `prod` environment.
 
-## The platform
+### What's in the box
 
-Three accounts, two ways in, and no stored keys: you sign in through IAM Identity Center with MFA, and GitHub signs in with OIDC.
+Three AWS accounts and two ways in. You sign in through IAM Identity Center with MFA, and GitHub signs in with OIDC. Neither of you holds a key, so there's no key to leak.
 
 <p align="center">
   <picture>
@@ -152,28 +124,97 @@ Three accounts, two ways in, and no stored keys: you sign in through IAM Identit
   </picture>
 </p>
 
-| Layer | What it does |
+| Piece | What it does |
 |:--|:--|
-| **Accounts** | Management, dev and prod in one AWS Organization. Dev and prod each sit in their own organizational unit, so a mistake in dev has no route into prod. [D1](docs/decisions.md#d1-three-aws-accounts-in-one-organization) |
-| **People** | IAM Identity Center with MFA. Sessions last 1 hour (admin) or 4 hours (read-only). No IAM users and no access keys. [D2](docs/decisions.md#d2-people-sign-in-with-iam-identity-center) |
-| **Guardrails** | Service control policies deny the root user, leaving the organization, tampering with security controls, and unapproved regions. They limit even administrators. [`guardrails.yml`](bootstrap/management/guardrails.yml) |
-| **Pipeline roles** | In dev and prod: a plan role for pull requests (preview only), a deploy role reachable only through a GitHub Environment, and a CloudFormation service role that alone creates resources. Each GitHub role trusts one exact token subject, pinned to this repository's numeric IDs. [`pipeline-identity.yml`](bootstrap/workload/pipeline-identity.yml) · [D3](docs/decisions.md#d3-github-signs-in-with-oidc-one-role-per-purpose) |
-| **Permissions boundary** | The service role can create a role only if it is named `<org>-<env>-*` and carries the boundary `<org>-workload-boundary-<env>`, which denies any change to identities, the organization or the account. [D6](docs/decisions.md#d6-roles-created-by-stacks-must-carry-a-permissions-boundary) |
-| **Policy rules** | Every template must pass the cfn-guard rules in `guard/`. Today they require every S3 bucket to be encrypted, private, and kept when a change replaces it. [`guard/`](guard/) · [D8](docs/decisions.md#d8-policy-rules-with-cfn-guard-not-checkov) |
-| **Budget brake** | A $5 monthly budget alerts at 50%, 80% and 100% of actual spend, and at 100% of forecast spend. At $5 of actual spend, the brake freezes dev and prod. [D10](docs/decisions.md#d10-a-5-monthly-cost-ceiling-with-an-automatic-brake) |
+| **Accounts** | Management, dev and prod, in one AWS Organization. Dev and prod sit in separate organizational units, so when you break dev (you will), prod doesn't notice. [D1](docs/decisions.md#d1-three-aws-accounts-in-one-organization) |
+| **People** | IAM Identity Center with MFA. Admin sessions last an hour and read-only ones four, then they expire on their own. No IAM users, no access keys. [D2](docs/decisions.md#d2-people-sign-in-with-iam-identity-center) |
+| **Guardrails** | Service control policies that say no to the root user, to leaving the organization, to tampering with security controls and to unapproved regions. They say no to administrators too, which is rather the point. [`guardrails.yml`](bootstrap/management/guardrails.yml) |
+| **Pipeline roles** | In dev and prod: a plan role that can only preview (pull requests get this one), a deploy role reachable only through a GitHub Environment, and a CloudFormation service role, the only one allowed to create anything. Each GitHub role trusts one exact token subject, pinned to this repo's numeric IDs, so even someone who later takes over the repo's name can't match it. [`pipeline-identity.yml`](bootstrap/workload/pipeline-identity.yml) · [D3](docs/decisions.md#d3-github-signs-in-with-oidc-one-role-per-purpose) |
+| **Permissions boundary** | The service role can create IAM roles, but only ones named `<org>-<env>-*` that carry the boundary `<org>-workload-boundary-<env>`, which denies any change to identities, the organization or the account. Without it, a template could mint itself an admin role. [D6](docs/decisions.md#d6-roles-created-by-stacks-must-carry-a-permissions-boundary) |
+| **Policy rules** | Every template has to pass the cfn-guard rules in `guard/`. Today they insist that every S3 bucket is encrypted, private, and kept when a change would replace it. [`guard/`](guard/) · [D8](docs/decisions.md#d8-policy-rules-with-cfn-guard-not-checkov) |
+| **Budget brake** | A $5 monthly budget emails you at 50%, 80% and 100% of actual spend, and when the forecast passes 100%. At $5 of actual spend the brake pulls, and dev and prod freeze until you release it. You can still sign in and clean up. [D10](docs/decisions.md#d10-a-5-monthly-cost-ceiling-with-an-automatic-brake) |
 
-Every choice above, with the reason for it and when to revisit it, is in [`docs/decisions.md`](docs/decisions.md). The gaps left open on purpose are in [`docs/accepted-risks.md`](docs/accepted-risks.md).
+Every choice above comes with its reason, and a note on when to revisit it, in [`docs/decisions.md`](docs/decisions.md). The gaps left open on purpose are in [`docs/accepted-risks.md`](docs/accepted-risks.md). Both are short, and between them they answer most of the "wait, why?" questions.
+
+## Projects
+
+The platform is the plumbing. Projects are why you installed it. Each one lives in `projects/<project>/` with its own stacks and its own deploy workflow, so a change to one never redeploys another, and a failed deploy in one never blocks the rest.
+
+<!-- To add a project: add a row to this table, then a "### <Project name>" section below, like the APA one. -->
+
+| Project | What it is | What it teaches |
+|:--|:--|:--|
+| [**sample**](projects/sample/) | One hardened S3 bucket per environment. Boring on purpose | How a change gets from a pull request to prod. It's also the one to copy when you [add a project](#add-a-project) |
+| [**Agentic Pipeline Assurance**](#agentic-pipeline-assurance-apa) | A data pipeline that heals itself, almost: AI agents find, fix and prove a broken nightly load, then wait for your OK | Building agents, MCP tools, RAG and memory, guardrails, human approval, evals, multi-agent orchestration and tracing |
+
+### Agentic Pipeline Assurance (APA)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/apa-card-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/apa-card-light.svg">
+    <img alt="APA: the nightly load fails at 02:14. Briefed by the Orchestrator, the Detector, Diagnoser, Fixer and Verifier find the cause, fix it in a test copy and check it. You approve once, and the dashboard is correct by 08:00." src="docs/assets/apa-card-light.svg" width="100%">
+  </picture>
+</p>
+
+It's 02:14 and the nightly customer load has just fallen over. The upstream file renamed `cust_status` to `customer_status` and, as usual, nobody told anyone. The dashboard has to be right by 08:00.
+
+APA is a small team of AI agents that deals with this the way a careful on-call engineer would. They find the break, work out why, fix it in a test copy and prove the fix works. Then they stop and wait for a person before anything touches live data. (The customers are fake, all 1.2 million of them, so nothing real is ever at risk.)
+
+| Agent | Its job |
+|:--|:--|
+| **Orchestrator** | Briefs each specialist and checks every handoff before passing the work on |
+| **Detector** | Finds what failed and where, from the job logs and the table schema |
+| **Diagnoser** | Explains why, with evidence: it searches the runbook and the data contract (RAG) and remembers lessons from past incidents (memory) |
+| **Fixer** | Builds the fix in a test copy of the table. It can't write to the live table even if it wanted to: a hook, the tool server and the database role each block it |
+| **Verifier** | Runs four checks on the test copy, then runs them again on live after the swap |
+
+You get one email with the evidence. Nothing changes in live until you approve it; then the test copy is swapped in and the dashboard is republished. The approval link works once, and if nobody approves within 30 minutes, the live table stays exactly as it was.
+
+<p>
+  <img alt="Strands Agents" src="https://img.shields.io/badge/Strands%20Agents-232F3E?style=flat-square">
+  <img alt="Amazon Bedrock, Nova Micro" src="https://img.shields.io/badge/Amazon%20Bedrock-Nova%20Micro-01A88D?style=flat-square">
+  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-tool%20servers-1F2328?style=flat-square&logo=modelcontextprotocol&logoColor=white">
+  <img alt="AWS Step Functions" src="https://img.shields.io/badge/Step%20Functions-E7157B?style=flat-square">
+  <img alt="PostgreSQL with pgvector" src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="Amazon DynamoDB" src="https://img.shields.io/badge/DynamoDB-C925D1?style=flat-square">
+  <img alt="OpenTelemetry and X-Ray" src="https://img.shields.io/badge/OpenTelemetry-X--Ray-425CC7?style=flat-square&logo=opentelemetry&logoColor=white">
+</p>
+
+#### What you'll learn
+
+You build APA one agent at a time, and each phase teaches what that agent needs. Every one of the 20 agentic AI concepts in the [build plan](docs/Agentic_AI_Pipeline/2_Plan_Agentic_AI_Pipeline.html) gets code and a test that proves it works. A concept with no test doesn't count.
+
+| Phase | What you build | What you learn | Weeks |
+|:--:|:--|:--|:--:|
+| 0 | Foundations: tools, repo, roles, three spikes and a hello-world deploy | uv and lockfiles, least-privilege roles, Bedrock model IDs | 1 |
+| 1 | The pipeline, no agents: make the nightly load fail properly | S3, Step Functions, EventBridge Scheduler, ETL | 2 |
+| 2 | The first agent: the Detector | the agent loop, MCP tools, tool allow-lists, context engineering, Strands Agents | 2 |
+| 3 | The Diagnoser | embeddings and pgvector, RAG, short- and long-term memory, grounding | 2 |
+| 4 | The Fixer, and everything that keeps it away from live data | sandboxing, guardrail hooks, policy enforcement, agent identity, human-in-the-loop, negative testing | 4 |
+| 5 | The Verifier and the eval set: proof instead of "it worked" | verification checks, evals, regression testing in CI | 2 |
+| 6 | The Orchestrator: four specialists become a team | orchestration, multi-agent systems, the A2A protocol, handoff validation | 2 |
+| 7 | Observability, and a fair fight between two models | OpenTelemetry and X-Ray, CloudWatch dashboards, measuring model choice | 3 |
+| 8 | Ship it: the cloud demo, the portfolio, and switching off | Lambda in a VPC, RDS, demos and write-ups, retrospectives | 2 |
+
+Each phase ends with a gate, a short checklist that has to pass before the next one starts. No skipping ahead. Phase 4 is the longest on purpose: keeping an agent away from live data is the skill that matters most.
+
+**Where it runs.** While you build (phases 1 to 7), the agents and the database run on your Mac and use real AWS services: Step Functions, Bedrock, S3 and DynamoDB. Phase 8 deploys the same code as Lambda functions for a one-day cloud demo, then switches it all off again. The whole build stays inside the platform's $5 monthly budget.
+
+**Where it's at.** Phase 0 is under way. The [architecture](docs/Agentic_AI_Pipeline/1_Architecture_Agentic_AI_Pipeline.html), [build plan](docs/Agentic_AI_Pipeline/2_Plan_Agentic_AI_Pipeline.html) and [learning guide](docs/Agentic_AI_Pipeline/3_Guide_Agentic_AI_Pipeline.html) are written, and the code lands one gated phase at a time.
 
 ## Add a project
 
-1. **Pick a name.** Use 2 to 20 lower-case letters, digits or hyphens, starting with a letter.
+Copy the sample, rename a few things, open a pull request. In more detail:
+
+1. **Pick a name.** 2 to 20 lower-case letters, digits or hyphens, starting with a letter. It ends up in every stack and resource name, so pick one you like.
 2. **Add a stack.** Create `projects/<project>/stacks/00-<name>/` with `template.yml`, `dev.json` and `prod.json`.
-3. **Add its workflow.** Copy the sample's and swap the name:
+3. **Give it a workflow.** Copy the sample's and swap the name:
    ```sh
    sed 's/sample/<project>/g' .github/workflows/deploy-sample.yml \
      > .github/workflows/deploy-<project>.yml
    ```
-4. **Check it.**
+4. **Check it before CI does.**
    ```sh
    uv run cfn-lint projects/<project>/stacks/*/template.yml
    cfn-guard validate --rules guard/ --data projects/<project>/stacks/00-<name>/template.yml
@@ -182,32 +223,32 @@ Every choice above, with the reason for it and when to revisit it, is in [`docs/
 6. **Merge.** The new workflow deploys dev, then waits for your approval before prod.
 
 > [!NOTE]
-> If the project needs a resource type the service role cannot create yet, widen `bootstrap/workload/pipeline-identity.yml` in its own pull request first, then redeploy it by hand in dev and prod.
+> If the project needs a resource type the service role can't create yet, widen `bootstrap/workload/pipeline-identity.yml` in its own pull request first, then redeploy it by hand in dev and prod. By hand, because the pipeline isn't allowed to give itself more power.
 
 ### Names
 
-A stack is named `<org>-<env>-<project>-<name>`, where `<name>` is the stack folder without its number: `projects/sample/stacks/00-bucket` becomes `acme-dev-sample-bucket`.
+A stack's name comes from its folder, so you never pick one by hand. It's `<org>-<env>-<project>-<name>`, where `<name>` is the folder without its number: `projects/sample/stacks/00-bucket` becomes `acme-dev-sample-bucket`.
 
-Name every resource a project creates `<org>-<env>-<project>-...` too. The service role can only create resources whose names start with `<org>-<env>-`, so that part is required, not just tidy. IAM roles must also carry the permissions boundary `<org>-workload-boundary-<env>`.
+Name every resource a project creates `<org>-<env>-<project>-...` too. This isn't just tidiness: the service role can only create resources whose names start with `<org>-<env>-`. IAM roles also need the permissions boundary `<org>-workload-boundary-<env>`.
 
 ## Remove a project
 
-1. Empty its buckets, then delete its stacks in dev and prod, in the console or with an admin profile. Deleting a stack removes everything in it, buckets included. A stack whose bucket is not empty stops at `DELETE_FAILED`: empty the bucket and delete again.
+1. Empty its buckets, then delete its stacks in dev and prod, in the console or with an admin profile. Deleting a stack removes everything in it, buckets included. If a bucket isn't empty, the delete stops at `DELETE_FAILED`: empty it and try again.
 2. In a pull request, delete `projects/<project>/` and `.github/workflows/deploy-<project>.yml`.
 
 The full steps are in [the runbook](docs/runbooks.md#removing-a-project).
 
-## Rules
+## House rules
 
 > [!IMPORTANT]
 > - `main` is protected. Every change is a branch, a pull request and a squash merge.
-> - No keys, passwords or tokens in the repo. The pipeline signs in with OIDC.
-> - Never widen a role to `*`.
-> - Run `bash tests/pipeline-test.sh` after changing anything in `scripts/`.
-> - Deleting a stack folder never deletes the stack in AWS. That is always a deliberate, manual step.
-> - If spend reaches the monthly budget, the budget brake freezes dev and prod until you release it. See [the runbook](docs/runbooks.md#the-budget-brake-fired).
+> - No keys, passwords or tokens in the repo. Ever. The pipeline signs in with OIDC, so it never needs them.
+> - Never widen a role to `*`, not even "just this once".
+> - Changed anything in `scripts/`? Run `bash tests/pipeline-test.sh`.
+> - Deleting a stack folder never deletes the stack in AWS. That's always a deliberate, manual step.
+> - If spend reaches the monthly budget, the brake freezes dev and prod until you release it. [The runbook](docs/runbooks.md#the-budget-brake-fired) talks you down.
 
-## Repository layout
+## Where things live
 
 ```text
 .
@@ -224,15 +265,15 @@ The full steps are in [the runbook](docs/runbooks.md#removing-a-project).
 ├── tests/pipeline-test.sh      tests for those scripts
 ├── guard/                      policy rules for every template
 ├── bootstrap/                  guardrails, budget brake, pipeline roles
-├── docs/                       decisions, risks, runbooks, README images
+├── docs/                       decisions, risks, runbooks, guides, README images
 └── pyproject.toml, uv.lock     pinned Python tools (uv run …)
 ```
 
-Stacks deploy in folder order, so `00-foundation` goes before `01-pipeline`. Everything in `bootstrap/` is deployed by hand.
+Stacks deploy in folder order, so `00-foundation` goes before `01-pipeline`. Everything in `bootstrap/` is deployed by hand, never by the pipeline.
 
 ## Run the checks locally
 
-The same checks a pull request runs:
+The same checks a pull request runs, so you can fail in private first:
 
 ```sh
 # Install the pinned cfn-lint and zizmor
@@ -253,14 +294,18 @@ bash tests/pipeline-test.sh
 
 `cfn-guard`, `actionlint` and `shellcheck` are separate installs. CI downloads pinned, checksum-verified copies.
 
-## Docs
+## Further reading
 
 | Document | Read it when |
 |:--|:--|
-| [Decisions](docs/decisions.md) | You want to know why the platform works the way it does, and when to revisit each choice |
-| [Accepted risks](docs/accepted-risks.md) | You are about to add a collaborator, real data, or more spend |
-| [Runbooks](docs/runbooks.md) | A deploy fails, the budget brake fires, or it is time for regular upkeep |
+| [Setup guide](docs/Agentic_AI_Pipeline/0_Repo_Setup.html) | You want to build the platform yourself, from scratch |
+| [APA learning guide](docs/Agentic_AI_Pipeline/3_Guide_Agentic_AI_Pipeline.html) | You're building the agents, one phase at a time |
+| [APA build plan](docs/Agentic_AI_Pipeline/2_Plan_Agentic_AI_Pipeline.html) | You want APA's decisions, costs and risks, and the map of all 20 concepts |
+| [APA architecture](docs/Agentic_AI_Pipeline/1_Architecture_Agentic_AI_Pipeline.html) | You want the whole agent system on one page |
+| [Decisions](docs/decisions.md) | You're wondering why the platform is built this way, or whether a choice is due a rethink |
+| [Accepted risks](docs/accepted-risks.md) | You're about to add a collaborator, real data, or more spend |
+| [Runbooks](docs/runbooks.md) | A deploy fails, the brake fires, or it's time for the regular chores |
 
 <br>
 
-<p align="center"><sub>Built and run by one person, on a budget of $5 a month · <a href="#top">Back to top ↑</a></sub></p>
+<p align="center"><sub>Built by one person on a $5 budget, with a healthy fear of surprise AWS bills and of agents with write access · <a href="#top">Back to top ↑</a></sub></p>
