@@ -24,7 +24,7 @@
   <a href="#how-a-change-ships"><b>How a change ships</b></a> ·
   <a href="#agentic-pipeline-assurance-apa"><b>The AI project</b></a> ·
   <a href="#what-youll-learn"><b>What you'll learn</b></a> ·
-  <a href="docs/runbooks.md#adding-a-project"><b>Add a project</b></a> ·
+  <a href="docs/runbooks.md#add-a-project"><b>Add a project</b></a> ·
   <a href="#further-reading"><b>Docs</b></a>
 </p>
 
@@ -144,7 +144,7 @@ The platform is the plumbing. Projects are why you installed it. Each one lives 
 
 | Project | What it is | What it teaches |
 |:--|:--|:--|
-| [**sample**](projects/sample/) | One hardened S3 bucket per environment. Boring on purpose | How a change gets from a pull request to prod. It's also the one to copy when you [add a project](docs/runbooks.md#adding-a-project) |
+| [**sample**](projects/sample/) | One hardened S3 bucket per environment. Boring on purpose | How a change gets from a pull request to prod. It's also the one to copy when you [add a project](docs/runbooks.md#add-a-project) |
 | [**Agentic Pipeline Assurance**](#agentic-pipeline-assurance-apa) | A data pipeline that heals itself, almost: AI agents find, fix and prove a broken nightly load, then wait for your OK | Building agents, MCP tools, RAG and memory, guardrails, human approval, evals, multi-agent orchestration and tracing |
 
 ### Agentic Pipeline Assurance (APA)
