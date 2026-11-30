@@ -241,7 +241,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--mut);fon
 <li>Merges that deploy to dev automatically, and to prod only after you approve.</li>
 <li>Pipeline roles split by account and by purpose. Any IAM role a project creates is capped by a permissions boundary.</li>
 <li>A $5 monthly budget with alerts and an automatic brake that freezes dev and prod when the budget is spent.</li>
-<li>An audit trail, decisions and accepted risks kept in the repository, and a page of fixes for the failures you are likely to meet.</li>
+<li>An audit trail, decisions and runbooks kept in the repository, and a page of fixes for the failures you are likely to meet.</li>
 </ul>
 <h3 id="s1-2"><span class="sn">1.2</span>Three accounts, so a mistake stays small</h3>
 <p>An AWS account is a hard boundary. One Organization holds three of them. The management account only runs the organization: sign-in, billing, the budget and the audit trail. Dev and prod each sit in their own group of accounts, called an organizational unit (OU). Guardrails called service control policies (SCPs) are attached to those groups and limit what anyone can do inside them, administrators included.</p>
@@ -276,7 +276,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--mut);fon
 │   └── changed-projects.sh        which projects a pull request touched
 ├── tests/pipeline-test.sh         tests for the three scripts
 ├── guard/s3-baseline.guard        policy rules every template must pass
-├── docs/                          decisions and accepted risks
+├── docs/                          decisions, accepted risks, runbooks
 └── .github/
     ├── CODEOWNERS
     ├── dependabot.yml
@@ -3357,10 +3357,11 @@ uv run zizmor --offline --min-severity medium .github/workflows/</code></pre></d
 <p>zizmor also reports two low-severity <code>self-repository</code> notes on the <code>uses: ./.github/workflows/...</code> lines, suggesting a newer syntax. They are style notes, which is why the check above asks only for medium severity and above.</p>
 </div>
 <h3 id="s7-6"><span class="sn">7.6</span>Add the docs</h3>
-<p>The repository should explain itself. These files record the decisions behind it and the risks you accept on purpose.</p>
+<p>The repository should explain itself. These files record the decisions behind it, the risks you accept on purpose, and the runbooks for when something goes wrong.</p>
 <div class="act" id="a7-6-1">
 <div class="act-h"><span class="act-n">7.6.1</span><span class="tag edit">Editor</span><label class="tick"><input type="checkbox" data-id="7.6.1" aria-label="Mark 7.6.1 done"><span>Done</span></label></div>
-<h4>Create the two docs</h4>
+<h4>Create two docs and copy the runbooks</h4>
+<p>Create the two files below. Then copy <a href="../runbooks.md"><code>docs/runbooks.md</code></a> from this guide's repository into your own <code>docs/</code> folder. It holds the runbooks for when something goes wrong.</p>
 <details class="code"><summary class="ch"><span class="cl">docs/decisions.md</span><span class="cn">107 lines</span><span class="tog"></span><button class="cp" type="button">Copy</button></summary><pre><code># Decisions
 
 Each entry records one choice, why it was made, and when to look at it again.
@@ -3506,6 +3507,7 @@ A  .github/workflows/deploy-project.yml
 A  .github/workflows/pr-validate.yml
 A  docs/accepted-risks.md
 A  docs/decisions.md
+A  docs/runbooks.md
 A  scripts/cfn-change.sh
 A  scripts/cfn-project.sh
 A  scripts/changed-projects.sh
@@ -4623,6 +4625,7 @@ bootstrap/management/guardrails.yml
 bootstrap/workload/pipeline-identity.yml
 docs/accepted-risks.md
 docs/decisions.md
+docs/runbooks.md
 guard/s3-baseline.guard
 projects/sample/README.md
 projects/sample/stacks/00-bucket/dev.json
@@ -4634,7 +4637,7 @@ scripts/cfn-project.sh
 scripts/changed-projects.sh
 tests/pipeline-test.sh
 uv.lock</code></pre></div>
-<p>23 files, and nothing called <code>probe</code>.</p>
+<p>24 files, and nothing called <code>probe</code>.</p>
 </div>
 </div>
 <div class="act" id="a8-7-2">
@@ -4713,7 +4716,7 @@ done</code></pre></div>
 <li><strong>Read both previews</strong> in the check summaries. This is the review step. Never skip it for prod.</li>
 <li><strong>Merge</strong> when every check is green.</li>
 <li><strong>Watch dev deploy and check it there.</strong> Then reread the prod preview and approve.</li>
-<li><strong>Verify prod</strong> with the read-only profile. If anything fails, use the <a href="../runbooks.md">runbooks</a>.</li>
+<li><strong>Verify prod</strong> with the read-only profile. If anything fails, use the runbooks in <a href="../runbooks.md"><code>docs/runbooks.md</code></a>.</li>
 </ol>
 <p>How to read a preview. Look at the <strong>Action</strong> and <strong>Replacement</strong> columns; the script also prints a warning on any removal or replacement.</p>
 <div class="tbl"><table class="stack">
