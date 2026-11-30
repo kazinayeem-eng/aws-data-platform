@@ -24,7 +24,7 @@
   <a href="#how-a-change-ships"><b>How a change ships</b></a> ·
   <a href="#agentic-pipeline-assurance-apa"><b>The AI project</b></a> ·
   <a href="#what-youll-learn"><b>What you'll learn</b></a> ·
-  <a href="#add-a-project"><b>Add a project</b></a> ·
+  <a href="docs/runbooks.md#adding-a-project"><b>Add a project</b></a> ·
   <a href="#further-reading"><b>Docs</b></a>
 </p>
 
@@ -144,7 +144,7 @@ The platform is the plumbing. Projects are why you installed it. Each one lives 
 
 | Project | What it is | What it teaches |
 |:--|:--|:--|
-| [**sample**](projects/sample/) | One hardened S3 bucket per environment. Boring on purpose | How a change gets from a pull request to prod. It's also the one to copy when you [add a project](#add-a-project) |
+| [**sample**](projects/sample/) | One hardened S3 bucket per environment. Boring on purpose | How a change gets from a pull request to prod. It's also the one to copy when you [add a project](docs/runbooks.md#adding-a-project) |
 | [**Agentic Pipeline Assurance**](#agentic-pipeline-assurance-apa) | A data pipeline that heals itself, almost: AI agents find, fix and prove a broken nightly load, then wait for your OK | Building agents, MCP tools, RAG and memory, guardrails, human approval, evals, multi-agent orchestration and tracing |
 
 ### Agentic Pipeline Assurance (APA)
@@ -203,51 +203,6 @@ Each phase ends with a gate, a short checklist that has to pass before the next 
 
 **Where it's at.** Phase 0 is under way. The [architecture](docs/Agentic_AI_Pipeline/1_Architecture_Agentic_AI_Pipeline.html), [build plan](docs/Agentic_AI_Pipeline/2_Plan_Agentic_AI_Pipeline.html) and [learning guide](docs/Agentic_AI_Pipeline/3_Guide_Agentic_AI_Pipeline.html) are written, and the code lands one gated phase at a time.
 
-## Add a project
-
-Copy the sample, rename a few things, open a pull request. In more detail:
-
-1. **Pick a name.** 2 to 20 lower-case letters, digits or hyphens, starting with a letter. It ends up in every stack and resource name, so pick one you like.
-2. **Add a stack.** Create `projects/<project>/stacks/00-<name>/` with `template.yml`, `dev.json` and `prod.json`.
-3. **Give it a workflow.** Copy the sample's and swap the name:
-   ```sh
-   sed 's/sample/<project>/g' .github/workflows/deploy-sample.yml \
-     > .github/workflows/deploy-<project>.yml
-   ```
-4. **Check it before CI does.**
-   ```sh
-   uv run cfn-lint projects/<project>/stacks/*/template.yml
-   cfn-guard validate --rules guard/ --data projects/<project>/stacks/00-<name>/template.yml
-   ```
-5. **Open a pull request.** `Preview dev` and `Preview prod` show what will be created.
-6. **Merge.** The new workflow deploys dev, then waits for your approval before prod.
-
-> [!NOTE]
-> If the project needs a resource type the service role can't create yet, widen `bootstrap/workload/pipeline-identity.yml` in its own pull request first, then redeploy it by hand in dev and prod. By hand, because the pipeline isn't allowed to give itself more power.
-
-### Names
-
-A stack's name comes from its folder, so you never pick one by hand. It's `<org>-<env>-<project>-<name>`, where `<name>` is the folder without its number: `projects/sample/stacks/00-bucket` becomes `acme-dev-sample-bucket`.
-
-Name every resource a project creates `<org>-<env>-<project>-...` too. This isn't just tidiness: the service role can only create resources whose names start with `<org>-<env>-`. IAM roles also need the permissions boundary `<org>-workload-boundary-<env>`.
-
-## Remove a project
-
-1. Empty its buckets, then delete its stacks in dev and prod, in the console or with an admin profile. Deleting a stack removes everything in it, buckets included. If a bucket isn't empty, the delete stops at `DELETE_FAILED`: empty it and try again.
-2. In a pull request, delete `projects/<project>/` and `.github/workflows/deploy-<project>.yml`.
-
-The full steps are in [the runbook](docs/runbooks.md#removing-a-project).
-
-## House rules
-
-> [!IMPORTANT]
-> - `main` is protected. Every change is a branch, a pull request and a squash merge.
-> - No keys, passwords or tokens in the repo. Ever. The pipeline signs in with OIDC, so it never needs them.
-> - Never widen a role to `*`, not even "just this once".
-> - Changed anything in `scripts/`? Run `bash tests/pipeline-test.sh`.
-> - Deleting a stack folder never deletes the stack in AWS. That's always a deliberate, manual step.
-> - If spend reaches the monthly budget, the brake freezes dev and prod until you release it. [The runbook](docs/runbooks.md#the-budget-brake-fired) talks you down.
-
 ## Where things live
 
 ```text
@@ -271,29 +226,6 @@ The full steps are in [the runbook](docs/runbooks.md#removing-a-project).
 
 Stacks deploy in folder order, so `00-foundation` goes before `01-pipeline`. Everything in `bootstrap/` is deployed by hand, never by the pipeline.
 
-## Run the checks locally
-
-The same checks a pull request runs, so you can fail in private first:
-
-```sh
-# Install the pinned cfn-lint and zizmor
-uv sync --locked
-
-# Templates: lint them, then check them against the policy rules
-uv run cfn-lint bootstrap/*/*.yml projects/*/stacks/*/template.yml
-cfn-guard validate --rules guard/ --data <template.yml>
-
-# Workflows
-actionlint
-uv run zizmor --offline --min-severity medium .github/workflows/
-
-# Pipeline scripts
-shellcheck scripts/*.sh tests/*.sh
-bash tests/pipeline-test.sh
-```
-
-`cfn-guard`, `actionlint` and `shellcheck` are separate installs. CI downloads pinned, checksum-verified copies.
-
 ## Further reading
 
 | Document | Read it when |
@@ -304,7 +236,7 @@ bash tests/pipeline-test.sh
 | [APA architecture](docs/Agentic_AI_Pipeline/1_Architecture_Agentic_AI_Pipeline.html) | You want the whole agent system on one page |
 | [Decisions](docs/decisions.md) | You're wondering why the platform is built this way, or whether a choice is due a rethink |
 | [Accepted risks](docs/accepted-risks.md) | You're about to add a collaborator, real data, or more spend |
-| [Runbooks](docs/runbooks.md) | A deploy fails, the brake fires, or it's time for the regular chores |
+| [Runbooks](docs/runbooks.md) | You're about to change something or add a project, a deploy fails, the brake fires, or it's time for the regular chores |
 
 <br>
 
