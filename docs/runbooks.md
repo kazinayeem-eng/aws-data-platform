@@ -2,6 +2,39 @@
 
 Follow these steps instead of improvising under stress. Improvising is how permissions get widened "just this once".
 
+## House rules
+
+> [!IMPORTANT]
+> - `main` is protected. Every change is a branch, a pull request and a squash merge.
+> - No keys, passwords or tokens in the repo. Ever. The pipeline signs in with OIDC, so it never needs them.
+> - Never widen a role to `*`, not even "just this once".
+> - Changed anything in `scripts/`? Run `bash tests/pipeline-test.sh`.
+> - Deleting a stack folder never deletes the stack in AWS. That's always a deliberate, manual step.
+> - If spend reaches the monthly budget, the brake freezes dev and prod until you release it. [The budget brake fired](#the-budget-brake-fired) talks you down.
+
+## Running the checks locally
+
+The same checks a pull request runs, so you can fail in private first:
+
+```sh
+# Install the pinned cfn-lint and zizmor
+uv sync --locked
+
+# Templates: lint them, then check them against the policy rules
+uv run cfn-lint bootstrap/*/*.yml projects/*/stacks/*/template.yml
+cfn-guard validate --rules guard/ --data <template.yml>
+
+# Workflows
+actionlint
+uv run zizmor --offline --min-severity medium .github/workflows/
+
+# Pipeline scripts
+shellcheck scripts/*.sh tests/*.sh
+bash tests/pipeline-test.sh
+```
+
+`cfn-guard`, `actionlint` and `shellcheck` are separate installs. CI downloads pinned, checksum-verified copies.
+
 ## Regular upkeep
 
 | Task | How often | How |
@@ -89,6 +122,34 @@ Escalate only as far as you must, and clean up afterwards.
 ## Rolling back
 
 Prefer rolling forward: run `git revert <commit>` on a new branch, open a pull request, read the preview, merge and approve. A revert does not bring deleted data back. A change that replaces a bucket keeps the old one (`UpdateReplacePolicy: Retain`); a deleted stack or bucket is gone for good.
+
+## Adding a project
+
+Copy the sample, rename a few things, open a pull request. In more detail:
+
+1. **Pick a name.** 2 to 20 lower-case letters, digits or hyphens, starting with a letter. It ends up in every stack and resource name, so pick one you like.
+2. **Add a stack.** Create `projects/<project>/stacks/00-<name>/` with `template.yml`, `dev.json` and `prod.json`.
+3. **Give it a workflow.** Copy the sample's and swap the name:
+   ```sh
+   sed 's/sample/<project>/g' .github/workflows/deploy-sample.yml \
+     > .github/workflows/deploy-<project>.yml
+   ```
+4. **Check it before CI does.**
+   ```sh
+   uv run cfn-lint projects/<project>/stacks/*/template.yml
+   cfn-guard validate --rules guard/ --data projects/<project>/stacks/00-<name>/template.yml
+   ```
+5. **Open a pull request.** `Preview dev` and `Preview prod` show what will be created.
+6. **Merge.** The new workflow deploys dev, then waits for your approval before prod.
+
+> [!NOTE]
+> If the project needs a resource type the service role can't create yet, widen `bootstrap/workload/pipeline-identity.yml` in its own pull request first, then redeploy it by hand in dev and prod. By hand, because the pipeline isn't allowed to give itself more power.
+
+### Names
+
+A stack's name comes from its folder, so you never pick one by hand. It's `<org>-<env>-<project>-<name>`, where `<name>` is the folder without its number: `projects/sample/stacks/00-bucket` becomes `acme-dev-sample-bucket`.
+
+Name every resource a project creates `<org>-<env>-<project>-...` too. This isn't just tidiness: the service role can only create resources whose names start with `<org>-<env>-`. IAM roles also need the permissions boundary `<org>-workload-boundary-<env>`.
 
 ## Removing a project
 
