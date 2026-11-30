@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--mut);fon
 <p class="meta">Version 3.1, 26 November 2026: one repo for many projects, a budget brake, a permissions boundary, policy rules in CI, and a safe way to run a project's own tests in CI. By Kaz.</p>
 <figure class="fig hero" id="fig-sys"><div class="figs"><svg class="d" viewBox="0 0 900 410" role="img" aria-label="You change AWS only through GitHub pull requests; GitHub signs in with short-lived OIDC tokens; prod waits for your approval." style="min-width:700px"><defs><marker id="a-sys" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r-sys" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nof"/></marker></defs><rect x="0" y="0" width="130" height="410" rx="10" class="pl"/><rect x="140" y="0" width="760" height="190" rx="10" class="pl"/><rect x="140" y="200" width="760" height="210" rx="10" class="pl"/><text x="16" y="32" class="zt">Your Mac</text><text x="156" y="32" class="zt">GitHub</text><text x="156" y="52" class="s">every change is a pull request; each project deploys on its own</text><text x="156" y="232" class="zt">AWS Organization</text><text x="156" y="252" class="s">three accounts, one bill</text><rect x="14" y="92" width="102" height="56" rx="7" class="card"/><text x="65" y="116" text-anchor="middle" class="b">You</text><text x="65" y="133" text-anchor="middle" class="s">SSO + MFA</text><rect x="156" y="92" width="100" height="56" rx="7" class="card"/><text x="206" y="116" text-anchor="middle" class="b">Pull request</text><text x="206" y="133" text-anchor="middle" class="s">from a branch</text><rect x="274" y="92" width="100" height="56" rx="7" class="gate"/><text x="324" y="116" text-anchor="middle" class="b gt">Gate 1</text><text x="324" y="133" text-anchor="middle" class="gs">checks pass</text><rect x="392" y="92" width="100" height="56" rx="7" class="card"/><text x="442" y="116" text-anchor="middle" class="b">Merge</text><text x="442" y="133" text-anchor="middle" class="s">to main</text><rect x="510" y="92" width="100" height="56" rx="7" class="card"/><text x="560" y="116" text-anchor="middle" class="b">Deploy dev</text><text x="560" y="133" text-anchor="middle" class="s">automatic</text><rect x="628" y="92" width="100" height="56" rx="7" class="gate"/><text x="678" y="116" text-anchor="middle" class="b gt">Gate 2</text><text x="678" y="133" text-anchor="middle" class="gs">you approve</text><rect x="746" y="92" width="100" height="56" rx="7" class="card"/><text x="796" y="116" text-anchor="middle" class="b">Deploy prod</text><text x="796" y="133" text-anchor="middle" class="s">same commit</text><path d="M116 120H153" class="ln" marker-end="url(#a-sys)"/><path d="M256 120H271" class="ln" marker-end="url(#a-sys)"/><path d="M374 120H389" class="ln" marker-end="url(#a-sys)"/><path d="M492 120H507" class="ln" marker-end="url(#a-sys)"/><path d="M610 120H625" class="ln" marker-end="url(#a-sys)"/><path d="M728 120H743" class="ln" marker-end="url(#a-sys)"/><path d="M560 148V311" class="ln" marker-end="url(#a-sys)"/><path d="M796 148V311" class="ln" marker-end="url(#a-sys)"/><text x="568" y="236" class="s">OIDC token</text><text x="804" y="236" class="s">OIDC token</text><rect x="156" y="268" width="300" height="124" rx="7" class="card"/><text x="172" y="292" class="b">Management account</text><text x="172" y="314" class="s">Organization, guardrails, budget brake</text><text x="172" y="333" class="s">Sign-in: IAM Identity Center with MFA</text><text x="172" y="352" class="s">Audit trail (CloudTrail)</text><text x="172" y="371" class="s">Budget alerts; no workloads</text><rect x="479" y="268" width="162" height="124" rx="8" class="frame"/><text x="631" y="286" text-anchor="end" class="s">NonProd OU</text><rect x="495" y="314" width="130" height="56" rx="7" class="card"/><text x="560" y="338" text-anchor="middle" class="b">dev account</text><text x="560" y="355" text-anchor="middle" class="s">tests changes</text><rect x="715" y="268" width="162" height="124" rx="8" class="frame"/><text x="867" y="286" text-anchor="end" class="s">Prod OU</text><rect x="731" y="314" width="130" height="56" rx="7" class="card"/><text x="796" y="338" text-anchor="middle" class="b">prod account</text><text x="796" y="355" text-anchor="middle" class="s">real workloads</text><path d="M65 148V330H152" class="ln dash" marker-end="url(#a-sys)"/><text x="73" y="196" class="s">platform</text><text x="73" y="212" class="s">changes,</text><text x="73" y="228" class="s">by hand</text></svg></div><figcaption>Every change to dev and prod is a pull request that passes two gates, and each project deploys on its own. GitHub signs in to each account with a short-lived token, so no access key exists anywhere. Only the platform itself (guardrails, budget brake and pipeline roles) is changed by you, by hand.</figcaption></figure>
 </header>
-<nav class="nav" aria-label="Sections"><div class="navin"><a href="#start" data-s="start">Start</a><a href="#s1" data-s="s1">1 Design</a><a href="#s2" data-s="s2">2 Prepare</a><a href="#s3" data-s="s3">3 Your Mac</a><a href="#s4" data-s="s4">4 AWS</a><a href="#s5" data-s="s5">5 Platform</a><a href="#s6" data-s="s6">6 GitHub</a><a href="#s7" data-s="s7">7 Pipeline</a><a href="#s8" data-s="s8">8 First project</a><a href="#s9" data-s="s9">9 Daily work</a><a href="#s10" data-s="s10">10 Security</a><a href="#s11" data-s="s11">11 Runbooks</a><a href="#s12" data-s="s12">12 Troubleshooting</a><a href="#s13" data-s="s13">13 Reference</a><a href="#sa" data-s="sa">A KMS</a><div class="prog" aria-live="polite"><span><i></i></span><b id="pcount">0 done</b></div><button class="vbtn" id="vbtn" type="button" aria-expanded="false" aria-controls="vals">Your values</button></div></nav>
+<nav class="nav" aria-label="Sections"><div class="navin"><a href="#start" data-s="start">Start</a><a href="#s1" data-s="s1">1 Design</a><a href="#s2" data-s="s2">2 Prepare</a><a href="#s3" data-s="s3">3 Your Mac</a><a href="#s4" data-s="s4">4 AWS</a><a href="#s5" data-s="s5">5 Platform</a><a href="#s6" data-s="s6">6 GitHub</a><a href="#s7" data-s="s7">7 Pipeline</a><a href="#s8" data-s="s8">8 First project</a><a href="#s9" data-s="s9">9 Daily work</a><a href="#s10" data-s="s10">10 Security</a><a href="#s11" data-s="s11">11 Troubleshooting</a><a href="#s12" data-s="s12">12 Reference</a><a href="#sa" data-s="sa">A KMS</a><div class="prog" aria-live="polite"><span><i></i></span><b id="pcount">0 done</b></div><button class="vbtn" id="vbtn" type="button" aria-expanded="false" aria-controls="vals">Your values</button></div></nav>
 <aside class="vals" id="vals" hidden aria-label="Your values">
 <div class="vh"><h2>Your values</h2><button id="vclose" type="button">Close</button></div>
 <p>Type your own names and IDs once and every command on this page uses them. Values still to fill in show in yellow. They stay in this browser only; Bitwarden remains your record.</p>
@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--mut);fon
 <li><b>Prepare</b><span>Password manager, names, email addresses, Mac tools and your GitHub account.</span><span class="lk"><a href="#s2">2 Prepare</a><a href="#s3">3 Your Mac</a></span></li>
 <li><b>Build AWS</b><span>Accounts, sign-in, budget and audit trail, then guardrails, the budget brake and pipeline roles.</span><span class="lk"><a href="#s4">4 AWS</a><a href="#s5">5 Platform</a></span></li>
 <li><b>Connect GitHub</b><span>Repository rules, the pipeline, and your first project shipped through it.</span><span class="lk"><a href="#s6">6 GitHub</a><a href="#s7">7 Pipeline</a><a href="#s8">8 Project</a></span></li>
-<li><b>Run it</b><span>Daily work, security model, runbooks, troubleshooting and reference.</span><span class="lk"><a href="#s9">9</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a></span></li>
+<li><b>Run it</b><span>Daily work, security model, troubleshooting and reference.</span><span class="lk"><a href="#s9">9</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a></span></li>
 </ol>
 
 <p>Do sections 2 to 8 in order; each one builds on the one before. Sections 9 to 13 are for afterwards.</p>
@@ -3356,68 +3356,12 @@ uv run zizmor --offline --min-severity medium .github/workflows/</code></pre></d
 </table></div>
 <p>zizmor also reports two low-severity <code>self-repository</code> notes on the <code>uses: ./.github/workflows/...</code> lines, suggesting a newer syntax. They are style notes, which is why the check above asks only for medium severity and above.</p>
 </div>
-<h3 id="s7-6"><span class="sn">7.6</span>Add the README and the docs</h3>
+<h3 id="s7-6"><span class="sn">7.6</span>Add the docs</h3>
 <p>The repository should explain itself. These files record the decisions behind it, the risks you accept on purpose, and the runbooks for when something goes wrong.</p>
 <div class="act" id="a7-6-1">
 <div class="act-h"><span class="act-n">7.6.1</span><span class="tag edit">Editor</span><label class="tick"><input type="checkbox" data-id="7.6.1" aria-label="Mark 7.6.1 done"><span>Done</span></label></div>
-<h4>Replace README.md</h4>
-<details class="code"><summary class="ch"><span class="cl">README.md</span><span class="cn">53 lines</span><span class="tog"></span><button class="cp" type="button">Copy</button></summary><pre><code># aws-data-platform
-
-One repo, many projects, three AWS accounts. Each project has its own folder, its own stacks and its own deploy workflow. A pull request previews exactly what it would change in dev and prod; a merge deploys to dev, then to prod after one approval. No AWS keys are stored anywhere.
-
-## Layout
-
-```
-projects/&lt;project&gt;/stacks/&lt;NN-name&gt;/     template.yml, dev.json, prod.json
-projects/&lt;project&gt;/                      code, tests and docs for that project
-.github/workflows/deploy-&lt;project&gt;.yml   one deploy workflow per project
-.github/workflows/deploy-project.yml     shared deploy steps, called by the project workflows
-.github/workflows/pr-validate.yml        lint, policy rules, tests and previews on every pull request
-scripts/                                 the pipeline scripts
-tests/pipeline-test.sh                   tests for the pipeline scripts
-guard/                                   policy rules every template must pass
-bootstrap/                               guardrails, budget brake and pipeline identity (deployed by hand)
-docs/                                    decisions, accepted risks and runbooks
-pyproject.toml, uv.lock                  the pinned Python tools; run them with uv run
-```
-
-## Names
-
-A stack is named `&lt;org&gt;-&lt;env&gt;-&lt;project&gt;-&lt;name&gt;`, where `&lt;name&gt;` is the stack folder without its number: `projects/sample/stacks/00-bucket` becomes `acme-dev-sample-bucket`.
-
-Name every resource a project creates `&lt;org&gt;-&lt;env&gt;-&lt;project&gt;-...` too. The pipeline's service role can only create resources whose names start with `&lt;org&gt;-&lt;env&gt;-`, so that part is required, not just tidy. IAM roles must also carry the permissions boundary `&lt;org&gt;-workload-boundary-&lt;env&gt;`.
-
-## Add a project
-
-1. Pick a short name: 2 to 20 lower-case letters, digits or hyphens, starting with a letter.
-2. Create `projects/&lt;project&gt;/stacks/00-&lt;name&gt;/` with `template.yml`, `dev.json` and `prod.json`.
-3. Copy the workflow and swap the name: `sed 's/sample/&lt;project&gt;/g' .github/workflows/deploy-sample.yml &gt; .github/workflows/deploy-&lt;project&gt;.yml`
-4. Check it: `uv run cfn-lint projects/&lt;project&gt;/stacks/*/template.yml` and `cfn-guard validate --rules guard/ --data &lt;template&gt;`.
-5. Open a pull request. `Preview dev` and `Preview prod` show what will be created.
-6. Merge. The new workflow deploys dev, then waits for your approval before prod.
-
-If the project needs a resource type the service role cannot create yet, widen `bootstrap/workload/pipeline-identity.yml` in its own pull request first, then redeploy it by hand in dev and prod.
-
-## Remove a project
-
-1. Empty its buckets, then delete its stacks, in the console or with an admin profile. Deleting a stack removes everything in it, buckets included; a stack whose bucket is not empty stops at `DELETE_FAILED`, so empty the bucket and delete again.
-2. In a pull request, delete `projects/&lt;project&gt;/` and `.github/workflows/deploy-&lt;project&gt;.yml`.
-
-Deleting a stack folder never deletes the stack in AWS. That is always a deliberate, manual step.
-
-## Rules
-
-- `main` is protected. Every change is a branch, a pull request and a squash merge.
-- No keys, passwords or tokens in the repo. The pipeline signs in with OIDC.
-- Never widen a role to `*`.
-- Never widen the plan role for tests. A project whose CI tests need AWS gets its own job and its own role (D14 in `docs/decisions.md`).
-- Run `bash tests/pipeline-test.sh` after changing anything in `scripts/`.
-- A change under `scripts/`, `bootstrap/` or `.github/` previews every project. A Markdown-only change previews and deploys nothing.
-- If spend reaches the monthly budget, the budget brake freezes dev and prod until you release it. See `docs/runbooks.md`.</code></pre></details>
-</div>
-<div class="act" id="a7-6-2">
-<div class="act-h"><span class="act-n">7.6.2</span><span class="tag edit">Editor</span><label class="tick"><input type="checkbox" data-id="7.6.2" aria-label="Mark 7.6.2 done"><span>Done</span></label></div>
-<h4>Create the three docs</h4>
+<h4>Create two docs and copy the runbooks</h4>
+<p>Create the two files below. Then copy <a href="../runbooks.md"><code>docs/runbooks.md</code></a> from this guide's repository into your own <code>docs/</code> folder. It holds the runbooks for when something goes wrong.</p>
 <details class="code"><summary class="ch"><span class="cl">docs/decisions.md</span><span class="cn">107 lines</span><span class="tog"></span><button class="cp" type="button">Copy</button></summary><pre><code># Decisions
 
 Each entry records one choice, why it was made, and when to look at it again.
@@ -3547,121 +3491,6 @@ Each row is a gap left open on purpose. Review the list every quarter.
 | The budget brake reacts hours after spend, and does not stop charges that are already running | AWS has no hard spending cap, and billing data is delayed | Never fully: keep the alerts on and delete costly resources quickly |
 | Packaged code older than 90 days is deleted, so rolling back to it fails | Keeps the artifacts bucket nearly free | You need longer rollbacks: raise the lifecycle days |
 | Deleting a stack destroys its data, in dev and prod, and buckets keep no old versions | Teardown takes one delete, and the data is synthetic | Real data arrives: put `DeletionPolicy: Retain` and versioning back on its buckets |</code></pre></details>
-<details class="code"><summary class="ch"><span class="cl">docs/runbooks.md</span><span class="cn">115 lines</span><span class="tog"></span><button class="cp" type="button">Copy</button></summary><pre><code># Runbooks
-
-Follow these steps instead of improvising under stress. Improvising is how permissions get widened "just this once".
-
-## Regular upkeep
-
-| Task | How often | How |
-|---|---|---|
-| Merge Dependabot pull requests | Weekly | Read the preview, merge, approve. After a Python update, run `git pull &amp;&amp; uv sync` |
-| Read Dependabot alerts | Weekly | GitHub: **Security → Dependabot** |
-| Review IAM Access Analyzer findings | Weekly | Console, management account |
-| Check spend against the budget | Monthly | Billing and Cost Management, or the budget emails |
-| Check the budget brake is armed | Monthly | The brake status command below prints `STANDBY` |
-| Detect drift on every stack | Monthly | The drift commands below |
-| Update your local tools | Monthly | `uv self update` |
-| Review Identity Center users and these documents | Quarterly | Remove anything unused |
-| Confirm both root MFA devices work | Twice a year | Sign in as the management root user |
-
-## A failed deployment
-
-Read the failing events first:
-
-```sh
-aws cloudformation describe-stack-events --stack-name &lt;org&gt;-&lt;env&gt;-&lt;project&gt;-&lt;name&gt; --query "StackEvents[?contains(ResourceStatus,'FAILED')].[LogicalResourceId,ResourceStatusReason]" --output table --profile &lt;org&gt;-&lt;env&gt;-readonly
-```
-
-| Status | What it means | What to do |
-|---|---|---|
-| `UPDATE_ROLLBACK_COMPLETE` | An update failed and was undone | The stack is healthy. Fix the cause in a new pull request |
-| `ROLLBACK_COMPLETE` | The first creation failed, and the stack cannot be updated | Fix the cause, delete the stack with an admin profile, then use **Run workflow** on the project's workflow |
-| `UPDATE_ROLLBACK_FAILED` | The rollback itself failed | Fix the cause, then run `aws cloudformation continue-update-rollback --stack-name &lt;stack&gt;` with an admin profile |
-| `DELETE_FAILED` | A resource could not be deleted, often a bucket that is not empty | Empty or keep the resource, then retry |
-| `REVIEW_IN_PROGRESS` | An empty shell left by a preview of a new stack | Harmless. The next deploy uses it |
-
-A bucket that holds objects cannot be deleted, so a stack delete, or the rollback of a failed first deployment, can stop at `DELETE_FAILED`. Empty the bucket (S3 console → the bucket → **Empty**), then delete again.
-
-## The budget brake fired
-
-You get an email saying the budget action ran. Dev and prod are now frozen: previews, deploys and your workloads' own AWS calls fail with `explicit deny in a service control policy`. You can still sign in through Identity Center and clean up.
-
-1. Find what costs money. In the management account, open **Billing and Cost Management → Cost Explorer**, group by **Service**, and look at the last 7 days.
-2. Stop it. Delete or scale down the resource. To delete a whole stack, use the console or an admin profile: CloudFormation does the work with the service role, which the brake leaves alone. Empty its buckets first.
-
-    ```sh
-    aws cloudformation delete-stack --stack-name &lt;stack&gt; --profile &lt;org&gt;-&lt;env&gt;-admin
-    ```
-
-3. Release the brake from the management account. The first command prints the action ID and `EXECUTION_SUCCESS`; the second releases it:
-
-    ```sh
-    aws budgets describe-budget-actions-for-budget --account-id &lt;mgmt-account-id&gt; --budget-name &lt;org&gt;-monthly --query 'Actions[].[ActionId,Status]' --output text --region us-east-1 --profile &lt;org&gt;-mgmt-admin
-    aws budgets execute-budget-action --account-id &lt;mgmt-account-id&gt; --budget-name &lt;org&gt;-monthly --action-id &lt;action-id&gt; --execution-type REVERSE_BUDGET_ACTION --region us-east-1 --profile &lt;org&gt;-mgmt-admin
-    ```
-
-4. A released brake stays off for the rest of the month. On the first day of the next month, run the first command again. It should print `STANDBY`; if it does not, re-arm the brake with `--execution-type RESET_BUDGET_ACTION`.
-
-## Drift
-
-Drift means something in AWS no longer matches its template, usually because someone changed it by hand.
-
-```sh
-aws cloudformation detect-stack-drift --stack-name &lt;stack&gt; --query StackDriftDetectionId --output text --profile &lt;org&gt;-&lt;env&gt;-admin
-aws cloudformation describe-stack-resource-drifts --stack-name &lt;stack&gt; --stack-resource-drift-status-filters MODIFIED DELETED --profile &lt;org&gt;-&lt;env&gt;-admin
-```
-
-Wait about a minute between the two commands. Resolve every difference: put the real change into the template, or put the resource back.
-
-## Break-glass: when the normal route is unavailable
-
-Escalate only as far as you must, and clean up afterwards.
-
-**Level 1: the pipeline is down or too slow.**
-
-1. Sign in with `aws sso login --sso-session &lt;org&gt;`.
-2. Make the smallest change that stops the harm.
-3. Write down what, why and when.
-4. Put the same change into code the same day.
-5. Run drift detection, and review your session in CloudTrail.
-
-**Level 2: Identity Center is down, or you are locked out.** A last resort. Read it now; do not rehearse it.
-
-1. Sign in at `https://console.aws.amazon.com/` as the management root user, with its password and one MFA device from Bitwarden.
-2. In IAM, create a temporary user named `breakglass-temp` with the `AdministratorAccess` policy and a console password.
-3. Sign out, then sign in as `breakglass-temp`.
-4. Switch role into the target account: from the account menu choose **Switch role**, and enter the account ID and the role name `OrganizationAccountAccessRole`.
-5. Make the smallest fix.
-6. Delete `breakglass-temp`, and write down what you did.
-
-## Rolling back
-
-Prefer rolling forward: run `git revert &lt;commit&gt;` on a new branch, open a pull request, read the preview, merge and approve. A revert does not bring deleted data back. A change that replaces a bucket keeps the old one (`UpdateReplacePolicy: Retain`); a deleted stack or bucket is gone for good.
-
-## Removing a project
-
-1. Empty each of its buckets: S3 console → the bucket → **Empty** (this removes old versions too).
-2. Delete its stacks in dev and prod, in the console or with the command from "The budget brake fired", step 2. If one stops at `DELETE_FAILED`, a bucket was not empty yet: empty it and delete again.
-3. In a pull request, delete `projects/&lt;project&gt;/` and `.github/workflows/deploy-&lt;project&gt;.yml`.
-
-## Adding and removing people
-
-Before adding anyone, close the accepted risks that say "before adding a collaborator". To add an engineer, create an Identity Center user with only the permission sets they need, and add them to GitHub, `CODEOWNERS` and the `prod` reviewers. To remove one, disable the Identity Center user and remove them from GitHub.
-
-If you suspect GitHub is compromised, change the plan and deploy roles' trust policies to deny all, or delete the OIDC provider, in each workload account. Then rotate your GitHub credentials, and search CloudTrail for sessions named `plan-&lt;run id&gt;` or `deploy-&lt;project&gt;-&lt;run id&gt;`.
-
-## A Dependabot alert names a package you never installed
-
-`uv.lock` pins every package your tools depend on, so Dependabot can alert on any of them. They run only in CI and on your Mac, never in AWS: treat an alert as real but not urgent.
-
-1. See which tool brings the package in: `uv tree --invert --package &lt;name&gt;`.
-2. Try a normal upgrade: `uv lock --upgrade-package &lt;name&gt;`. If `uv.lock` changes, open a pull request.
-3. If nothing changes, the tool pins that exact version. Wait for the tool's next release, or force a fixed version with `override-dependencies = ["&lt;name&gt;==&lt;version&gt;"]` under `[tool.uv]` in `pyproject.toml`, with a comment saying when to remove it.
-
-## What you can rebuild
-
-A lost workload account can be rebuilt from code. The data cannot. Decide how you would recover data before putting anything valuable in a bucket.</code></pre></details>
 </div>
 <h3 id="s7-7"><span class="sn">7.7</span>Ship it: your first pull request</h3>
 <p>This pull request tests the whole pipeline end to end. No project exists yet, so nothing is deployed, but every check and every sign-in runs for real.</p>
@@ -3676,7 +3505,6 @@ git status --short</code></pre></div>
 A  .github/dependabot.yml
 A  .github/workflows/deploy-project.yml
 A  .github/workflows/pr-validate.yml
-M  README.md
 A  docs/accepted-risks.md
 A  docs/decisions.md
 A  docs/runbooks.md
@@ -4888,7 +4716,7 @@ done</code></pre></div>
 <li><strong>Read both previews</strong> in the check summaries. This is the review step. Never skip it for prod.</li>
 <li><strong>Merge</strong> when every check is green.</li>
 <li><strong>Watch dev deploy and check it there.</strong> Then reread the prod preview and approve.</li>
-<li><strong>Verify prod</strong> with the read-only profile. If anything fails, use the runbooks in section 11.</li>
+<li><strong>Verify prod</strong> with the read-only profile. If anything fails, use the runbooks in <a href="../runbooks.md"><code>docs/runbooks.md</code></a>.</li>
 </ol>
 <p>How to read a preview. Look at the <strong>Action</strong> and <strong>Replacement</strong> columns; the script also prints a warning on any removal or replacement.</p>
 <div class="tbl"><table class="stack">
@@ -5195,7 +5023,7 @@ uv run zizmor --offline --min-severity medium .github/workflows/</code></pre></d
 <p>The new job is green, its summary says <code>No <span class="ph">&lt;project&gt;</span> changes: tests skipped.</code>, and the pull request can merge.</p>
 </div>
 <div class="ifnot">
-<p>The job stays <strong>Expected</strong>: its name differs from the one you made required, or something stopped the workflow from running (<a href="#s12-2">12.2</a>).</p>
+<p>The job stays <strong>Expected</strong>: its name differs from the one you made required, or something stopped the workflow from running (<a href="#s11-2">11.2</a>).</p>
 </div>
 </div>
 <h3 id="s9-7"><span class="sn">9.7</span>Keep the tools up to date</h3>
@@ -5492,180 +5320,13 @@ uv run zizmor --offline --min-severity medium .github/workflows/</code></pre></d
 </tr>
 </tbody>
 </table></div>
-</section><section class="sec" id="s11"><h2>11. Operations and runbooks</h2>
-<div class="why">
-<p><strong>Why this section</strong> Something will eventually go wrong: a deployment fails, the budget brake fires, or you cannot sign in. A written runbook means you follow steps instead of improvising under stress, and improvising is how permissions get widened "just this once".</p>
-<p><strong>Example</strong> A first deployment fails and the stack ends in <code>ROLLBACK_COMPLETE</code>. The failed-deployment table tells you exactly what to delete and how to retry.</p>
-</div>
-<p>These runbooks are <code>docs/runbooks.md</code> from your repository, so they sit next to the code when you need them. Read them all once now, while nothing is wrong.</p>
-<p>When the normal route is down, the break-glass runbook (11.5) escalates in levels. Go only as far as the problem forces you:</p>
-<figure class="fig" id="fig-glass"><div class="figs"><svg class="d" viewBox="0 0 820 222" role="img" aria-label="Escalate only as far as the outage forces you: pipeline first, then an SSO admin session, the root user last." style="min-width:640px"><defs><marker id="a-glass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="r-glass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="nof"/></marker></defs><rect x="20" y="96" width="250" height="84" rx="8" class="pl2 lay"/><text x="36" y="120" class="b">Normal route</text><text x="36" y="140" class="s">pull request and pipeline</text><text x="36" y="158" class="s">use this almost always</text><rect x="285" y="58" width="250" height="122" rx="8" class="pl"/><text x="301" y="82" class="b">Level 1: pipeline down</text><text x="301" y="102" class="s">SSO admin session</text><text x="301" y="120" class="s">smallest fix, then code it</text><text x="301" y="138" class="s">the same day</text><rect x="550" y="20" width="250" height="160" rx="8" class="card"/><text x="566" y="44" class="b">Level 2: SSO down</text><text x="566" y="64" class="s">management root user + MFA</text><text x="566" y="82" class="s">temporary IAM user</text><text x="566" y="100" class="s">delete it afterwards</text><path d="M20 196H796" class="ln" marker-end="url(#a-glass)"/><text x="20" y="214" class="s">more power, and more to clean up afterwards</text></svg></div><figcaption>Break-glass levels. Each step up gives more power and leaves more to clean up, so stop at the lowest level that works.</figcaption></figure>
-<p>Follow these steps instead of improvising under stress. Improvising is how permissions get widened "just this once".</p>
-<h3 id="s11-1"><span class="sn">11.1</span>Regular upkeep</h3>
-<div class="tbl"><table class="stack">
-<thead>
-<tr>
-<th>Task</th>
-<th>How often</th>
-<th>How</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Merge Dependabot pull requests</td>
-<td>Weekly</td>
-<td>Read the preview, merge, approve. After a Python update, run <code>git pull &amp;&amp; uv sync</code></td>
-</tr>
-<tr>
-<td>Read Dependabot alerts</td>
-<td>Weekly</td>
-<td>GitHub: <strong>Security → Dependabot</strong></td>
-</tr>
-<tr>
-<td>Review IAM Access Analyzer findings</td>
-<td>Weekly</td>
-<td>Console, management account</td>
-</tr>
-<tr>
-<td>Check spend against the budget</td>
-<td>Monthly</td>
-<td>Billing and Cost Management, or the budget emails</td>
-</tr>
-<tr>
-<td>Check the budget brake is armed</td>
-<td>Monthly</td>
-<td>The brake status command below prints <code>STANDBY</code></td>
-</tr>
-<tr>
-<td>Detect drift on every stack</td>
-<td>Monthly</td>
-<td>The drift commands below</td>
-</tr>
-<tr>
-<td>Update your local tools</td>
-<td>Monthly</td>
-<td><code>uv self update</code></td>
-</tr>
-<tr>
-<td>Review Identity Center users and these documents</td>
-<td>Quarterly</td>
-<td>Remove anything unused</td>
-</tr>
-<tr>
-<td>Confirm both root MFA devices work</td>
-<td>Twice a year</td>
-<td>Sign in as the management root user</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="s11-2"><span class="sn">11.2</span>A failed deployment</h3>
-<p>Read the failing events first:</p>
-<div class="code"><div class="ch"><span class="cl">Terminal</span><button class="cp" type="button">Copy</button></div><pre><code>aws cloudformation describe-stack-events --stack-name <span class="ph" data-k="org">&lt;org&gt;</span>-<span class="ph">&lt;env&gt;</span>-<span class="ph">&lt;project&gt;</span>-<span class="ph">&lt;name&gt;</span> --query "StackEvents[?contains(ResourceStatus,'FAILED')].[LogicalResourceId,ResourceStatusReason]" --output table --profile <span class="ph" data-k="org">&lt;org&gt;</span>-<span class="ph">&lt;env&gt;</span>-readonly</code></pre></div>
-<div class="tbl"><table class="stack">
-<thead>
-<tr>
-<th>Status</th>
-<th>What it means</th>
-<th>What to do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>UPDATE_ROLLBACK_COMPLETE</code></td>
-<td>An update failed and was undone</td>
-<td>The stack is healthy. Fix the cause in a new pull request</td>
-</tr>
-<tr>
-<td><code>ROLLBACK_COMPLETE</code></td>
-<td>The first creation failed, and the stack cannot be updated</td>
-<td>Fix the cause, delete the stack with an admin profile, then use <strong>Run workflow</strong> on the project's workflow</td>
-</tr>
-<tr>
-<td><code>UPDATE_ROLLBACK_FAILED</code></td>
-<td>The rollback itself failed</td>
-<td>Fix the cause, then run <code>aws cloudformation continue-update-rollback --stack-name <span class="ph">&lt;stack&gt;</span></code> with an admin profile</td>
-</tr>
-<tr>
-<td><code>DELETE_FAILED</code></td>
-<td>A resource could not be deleted, often a bucket that is not empty</td>
-<td>Empty or keep the resource, then retry</td>
-</tr>
-<tr>
-<td><code>REVIEW_IN_PROGRESS</code></td>
-<td>An empty shell left by a preview of a new stack</td>
-<td>Harmless. The next deploy uses it</td>
-</tr>
-</tbody>
-</table></div>
-<p>A bucket that holds objects cannot be deleted, so a stack delete, or the rollback of a failed first deployment, can stop at <code>DELETE_FAILED</code>. Empty the bucket (S3 console → the bucket → <strong>Empty</strong>), then delete again.</p>
-<h3 id="s11-3"><span class="sn">11.3</span>The budget brake fired</h3>
-<p>You get an email saying the budget action ran. Dev and prod are now frozen: previews, deploys and your workloads' own AWS calls fail with <code>explicit deny in a service control policy</code>. You can still sign in through Identity Center and clean up.</p>
-<ol>
-<li>Find what costs money. In the management account, open <strong>Billing and Cost Management → Cost Explorer</strong>, group by <strong>Service</strong>, and look at the last 7 days.</li>
-<li>
-<p>Stop it. Delete or scale down the resource. To delete a whole stack, use the console or an admin profile: CloudFormation does the work with the service role, which the brake leaves alone. Empty its buckets first.</p>
-<div class="code"><div class="ch"><span class="cl">Terminal</span><button class="cp" type="button">Copy</button></div><pre><code>aws cloudformation delete-stack --stack-name <span class="ph">&lt;stack&gt;</span> --profile <span class="ph" data-k="org">&lt;org&gt;</span>-<span class="ph">&lt;env&gt;</span>-admin</code></pre></div>
-</li>
-<li>
-<p>Release the brake from the management account. The first command prints the action ID and <code>EXECUTION_SUCCESS</code>; the second releases it:</p>
-<div class="code"><div class="ch"><span class="cl">Terminal</span><button class="cp" type="button">Copy</button></div><pre><code>aws budgets describe-budget-actions-for-budget --account-id <span class="ph" data-k="mgmt-account-id">&lt;mgmt-account-id&gt;</span> --budget-name <span class="ph" data-k="org">&lt;org&gt;</span>-monthly --query 'Actions[].[ActionId,Status]' --output text --region us-east-1 --profile <span class="ph" data-k="org">&lt;org&gt;</span>-mgmt-admin
-aws budgets execute-budget-action --account-id <span class="ph" data-k="mgmt-account-id">&lt;mgmt-account-id&gt;</span> --budget-name <span class="ph" data-k="org">&lt;org&gt;</span>-monthly --action-id <span class="ph">&lt;action-id&gt;</span> --execution-type REVERSE_BUDGET_ACTION --region us-east-1 --profile <span class="ph" data-k="org">&lt;org&gt;</span>-mgmt-admin</code></pre></div>
-</li>
-<li>
-<p>A released brake stays off for the rest of the month. On the first day of the next month, run the first command again. It should print <code>STANDBY</code>; if it does not, re-arm the brake with <code>--execution-type RESET_BUDGET_ACTION</code>.</p>
-</li>
-</ol>
-<h3 id="s11-4"><span class="sn">11.4</span>Drift</h3>
-<p>Drift means something in AWS no longer matches its template, usually because someone changed it by hand.</p>
-<div class="code"><div class="ch"><span class="cl">Terminal</span><button class="cp" type="button">Copy</button></div><pre><code>aws cloudformation detect-stack-drift --stack-name <span class="ph">&lt;stack&gt;</span> --query StackDriftDetectionId --output text --profile <span class="ph" data-k="org">&lt;org&gt;</span>-<span class="ph">&lt;env&gt;</span>-admin
-aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">&lt;stack&gt;</span> --stack-resource-drift-status-filters MODIFIED DELETED --profile <span class="ph" data-k="org">&lt;org&gt;</span>-<span class="ph">&lt;env&gt;</span>-admin</code></pre></div>
-<p>Wait about a minute between the two commands. Resolve every difference: put the real change into the template, or put the resource back.</p>
-<h3 id="s11-5"><span class="sn">11.5</span>Break-glass: when the normal route is unavailable</h3>
-<p>Escalate only as far as you must, and clean up afterwards.</p>
-<p><strong>Level 1: the pipeline is down or too slow.</strong></p>
-<ol>
-<li>Sign in with <code>aws sso login --sso-session <span class="ph" data-k="org">&lt;org&gt;</span></code>.</li>
-<li>Make the smallest change that stops the harm.</li>
-<li>Write down what, why and when.</li>
-<li>Put the same change into code the same day.</li>
-<li>Run drift detection, and review your session in CloudTrail.</li>
-</ol>
-<p><strong>Level 2: Identity Center is down, or you are locked out.</strong> A last resort. Read it now; do not rehearse it.</p>
-<ol>
-<li>Sign in at <code>https://console.aws.amazon.com/</code> as the management root user, with its password and one MFA device from Bitwarden.</li>
-<li>In IAM, create a temporary user named <code>breakglass-temp</code> with the <code>AdministratorAccess</code> policy and a console password.</li>
-<li>Sign out, then sign in as <code>breakglass-temp</code>.</li>
-<li>Switch role into the target account: from the account menu choose <strong>Switch role</strong>, and enter the account ID and the role name <code>OrganizationAccountAccessRole</code>.</li>
-<li>Make the smallest fix.</li>
-<li>Delete <code>breakglass-temp</code>, and write down what you did.</li>
-</ol>
-<h3 id="s11-6"><span class="sn">11.6</span>Rolling back</h3>
-<p>Prefer rolling forward: run <code>git revert <span class="ph">&lt;commit&gt;</span></code> on a new branch, open a pull request, read the preview, merge and approve. A revert does not bring deleted data back. A change that replaces a bucket keeps the old one (<code>UpdateReplacePolicy: Retain</code>); a deleted stack or bucket is gone for good.</p>
-<h3 id="s11-7"><span class="sn">11.7</span>Removing a project</h3>
-<ol>
-<li>Empty each of its buckets: S3 console → the bucket → <strong>Empty</strong> (this removes old versions too).</li>
-<li>Delete its stacks in dev and prod, in the console or with the command from "The budget brake fired", step 2. If one stops at <code>DELETE_FAILED</code>, a bucket was not empty yet: empty it and delete again.</li>
-<li>In a pull request, delete <code>projects/<span class="ph">&lt;project&gt;</span>/</code> and <code>.github/workflows/deploy-<span class="ph">&lt;project&gt;</span>.yml</code>.</li>
-</ol>
-<h3 id="s11-8"><span class="sn">11.8</span>Adding and removing people</h3>
-<p>Before adding anyone, close the accepted risks that say "before adding a collaborator". To add an engineer, create an Identity Center user with only the permission sets they need, and add them to GitHub, <code>CODEOWNERS</code> and the <code>prod</code> reviewers. To remove one, disable the Identity Center user and remove them from GitHub.</p>
-<p>If you suspect GitHub is compromised, change the plan and deploy roles' trust policies to deny all, or delete the OIDC provider, in each workload account. Then rotate your GitHub credentials, and search CloudTrail for sessions named <code>plan-&lt;run id&gt;</code> or <code>deploy-<span class="ph">&lt;project&gt;</span>-&lt;run id&gt;</code>.</p>
-<h3 id="s11-9"><span class="sn">11.9</span>A Dependabot alert names a package you never installed</h3>
-<p><code>uv.lock</code> pins every package your tools depend on, so Dependabot can alert on any of them. They run only in CI and on your Mac, never in AWS: treat an alert as real but not urgent.</p>
-<ol>
-<li>See which tool brings the package in: <code>uv tree --invert --package <span class="ph">&lt;name&gt;</span></code>.</li>
-<li>Try a normal upgrade: <code>uv lock --upgrade-package <span class="ph">&lt;name&gt;</span></code>. If <code>uv.lock</code> changes, open a pull request.</li>
-<li>If nothing changes, the tool pins that exact version. Wait for the tool's next release, or force a fixed version with <code>override-dependencies = ["<span class="ph">&lt;name&gt;</span>==<span class="ph">&lt;version&gt;</span>"]</code> under <code>[tool.uv]</code> in <code>pyproject.toml</code>, with a comment saying when to remove it.</li>
-</ol>
-<h3 id="s11-10"><span class="sn">11.10</span>What you can rebuild</h3>
-<p>A lost workload account can be rebuilt from code. The data cannot. Decide how you would recover data before putting anything valuable in a bucket.</p>
-</section><section class="sec" id="s12"><h2>12. Troubleshooting</h2>
+</section><section class="sec" id="s11"><h2>11. Troubleshooting</h2>
 <div class="why">
 <p><strong>Why this section</strong> Most errors in this setup come from a handful of causes, and each has a recognizable message. Find your exact error text here, then fix the cause it names. Never widen a permission or remove a guardrail just to clear an error: that trades a one-minute problem for a permanent hole.</p>
 <p><strong>Example</strong> A preview job fails with <code>Not authorized to perform sts:AssumeRoleWithWebIdentity</code>. The table tells you to compare the token subject printed in the job log with the role's trust policy, and the difference is usually one character.</p>
 </div>
 <p>Read the whole error first: the last two lines usually name the cause.</p>
-<h3 id="s12-1"><span class="sn">12.1</span>On your Mac</h3>
+<h3 id="s11-1"><span class="sn">11.1</span>On your Mac</h3>
 <div class="tbl"><table class="stack">
 <thead>
 <tr>
@@ -5737,7 +5398,7 @@ aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">
 </tr>
 </tbody>
 </table></div>
-<h3 id="s12-2"><span class="sn">12.2</span>In a pull request</h3>
+<h3 id="s11-2"><span class="sn">11.2</span>In a pull request</h3>
 <div class="tbl"><table class="stack">
 <thead>
 <tr>
@@ -5814,7 +5475,7 @@ aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">
 </tr>
 </tbody>
 </table></div>
-<h3 id="s12-3"><span class="sn">12.3</span>After a merge</h3>
+<h3 id="s11-3"><span class="sn">11.3</span>After a merge</h3>
 <div class="tbl"><table class="stack">
 <thead>
 <tr>
@@ -5867,7 +5528,7 @@ aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">
 <tr>
 <td><code>explicit deny in a service control policy</code></td>
 <td>A Region outside the allow-list, a protected action, or <strong>the budget brake is attached</strong></td>
-<td>Check your email for a budget action. If the brake fired, follow its runbook in section 11. Otherwise use the allowed Regions</td>
+<td>Check your email for a budget action. If the brake fired, follow <a href="../runbooks.md#the-budget-brake-fired">its runbook</a>. Otherwise use the allowed Regions</td>
 </tr>
 <tr>
 <td>A stack event says <code>not authorized to perform: <span class="ph">&lt;service&gt;</span>:<span class="ph">&lt;action&gt;</span></code></td>
@@ -5896,12 +5557,12 @@ aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">
 </tr>
 </tbody>
 </table></div>
-</section><section class="sec" id="s13"><h2>13. Next steps, reference and sources</h2>
+</section><section class="sec" id="s12"><h2>12. Next steps, reference and sources</h2>
 <div class="why">
 <p><strong>Why this section</strong> The guide ends with a working, safe platform for one person. This section says where to grow it, gives you one page of names and commands, and lists the primary sources behind the claims.</p>
 <p><strong>Example</strong> Months from now you forget what the prod deploy role is called. The quick reference has it, with every other name you set.</p>
 </div>
-<h3 id="s13-1"><span class="sn">13.1</span>Where to grow from here</h3>
+<h3 id="s12-1"><span class="sn">12.1</span>Where to grow from here</h3>
 <ol>
 <li>Add a second person as a reviewer, then turn on <strong>Prevent self-review</strong>, code-owner review and one required approval.</li>
 <li>Give a project its own roles when it needs real isolation from the others.</li>
@@ -5911,7 +5572,7 @@ aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">
 <li>Write a backup and recovery plan before you store anything you cannot lose.</li>
 <li>If you outgrow hand-built accounts, look at AWS Control Tower.</li>
 </ol>
-<h3 id="s13-2"><span class="sn">13.2</span>Quick reference</h3>
+<h3 id="s12-2"><span class="sn">12.2</span>Quick reference</h3>
 <div class="tbl"><table class="stack">
 <thead>
 <tr>
@@ -6010,7 +5671,7 @@ aws cloudformation describe-stack-resource-drifts --stack-name <span class="ph">
 </tr>
 </tbody>
 </table></div>
-<h3 id="s13-3"><span class="sn">13.3</span>Primary sources</h3>
+<h3 id="s12-3"><span class="sn">12.3</span>Primary sources</h3>
 <ul>
 <li><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/">AWS CloudFormation user guide</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-iam-servicerole.html">its service role</a></li>
 <li><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awscloudformation.html">Actions, resources and condition keys for CloudFormation</a>, including <code>TagResource</code></li>
