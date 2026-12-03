@@ -242,7 +242,7 @@ code{font:400 .92em var(--font-mono);overflow-wrap:anywhere}
     <p>This guide is the <em>how</em>. The <a href="2_Plan_Agentic_AI_Pipeline.html">Build Plan</a> is the <em>what and why</em> — the architecture, the decisions, the cost model. Keep both open. When this guide says “see ADR-004”, it means the decision record in §8 of the plan; read it before you act on it. Everything here builds on the <a href="0_Repo_Setup.html">repo setup guide</a>: finish it through section 8 first, so the platform, the <code>sample</code> project and the budget brake all exist. “Setup guide §9.5” means section 9.5 of that guide.</p>
     <p><strong>The learning loop, every sitting:</strong> (1) read the phase's “idea” first; (2) do one step at a time, in order; (3) check the “you should see” box before moving on — if it doesn't match, stop and fix it there; (4) at the end of the phase, run the “check yourself” list. A phase is done when its checks pass, not when you feel done.</p>
     <p><strong>One sitting, one visible result.</strong> At 2–3 hours a week, a phase is 2–6 sittings. If a sitting ends with nothing working, the step is too big — split it.</p>
-    <p><strong>Conventions.</strong> Commands you type start with <code>$</code> and run in your Mac terminal (zsh). Run them from the project folder, <code>~/dev/aws-data-platform/projects/apa/</code>, unless a step says repo root (<code>~/dev/aws-data-platform</code>). <code>ap-southeast-2</code> is the region everywhere — if a console page shows another region, switch it first. Never paste AWS keys, passwords or tokens into the repo, a chat or a screenshot.</p>
+    <p><strong>Conventions.</strong> Commands you type start with <code>$</code> and run in your Mac terminal (zsh). Run them from the project folder, <code>~/dev/aws-workbench/projects/apa/</code>, unless a step says repo root (<code>~/dev/aws-workbench</code>). <code>ap-southeast-2</code> is the region everywhere — if a console page shows another region, switch it first. Never paste AWS keys, passwords or tokens into the repo, a chat or a screenshot.</p>
     <p><strong>Three AWS profiles, three jobs.</strong> <code>kazi-dev-admin</code> is the human administrator: it deploys platform changes and runs one-off checks — never agent code. <code>kazi-dev-apa</code> (created in Phase 0, step 11) is the scoped runtime profile the Mac uses for everything the system does: Bedrock, S3, DynamoDB, Step Functions. <code>kazi-dev-readonly</code> is for looking. The SSO session for admin lasts 1 hour — when you see <code>ExpiredToken</code>, run <code>aws sso login --sso-session kazi</code>.</p>
     <p><strong>Names.</strong> Every AWS resource is called <code>kazi-&lt;env&gt;-apa-…</code>: the pipeline’s service role may only create names that start <code>kazi-&lt;env&gt;-</code>, and the <code>apa</code> part keeps this project’s resources apart from other projects’. The plan's short names map like this: <code>apa-memory</code> is the table <code>kazi-&lt;env&gt;-apa-memory</code>, <code>apa-approvals</code> is <code>kazi-&lt;env&gt;-apa-approvals</code>. Code reads these names from environment variables, never hard-codes them.</p>
   </div>
@@ -294,11 +294,11 @@ code{font:400 .92em var(--font-mono);overflow-wrap:anywhere}
     <p><strong>3.</strong> From the repo root, check it with <code>uv run cfn-lint bootstrap/workload/pipeline-identity.yml</code>, open the pull request and merge it.</p>
     <p><strong>4.</strong> Deploy it by hand, dev first, from an up-to-date <code>main</code>. Only then open the phase’s stack pull request.</p>
   </div>
-  <pre>$ cd ~/dev/aws-data-platform
+  <pre>$ cd ~/dev/aws-workbench
 $ git switch main &amp;&amp; git pull
 $ aws sso login --sso-session kazi
 $ for env in dev prod; do
-    aws cloudformation deploy --stack-name kazi-pipeline-identity --template-file bootstrap/workload/pipeline-identity.yml --parameter-overrides OrgPrefix=kazi Environment=$env "GitHubSubjectPrefix=repo:kazinayeem-eng@341929870/aws-data-platform@1427661841" --capabilities CAPABILITY_NAMED_IAM --region ap-southeast-2 --profile kazi-$env-admin
+    aws cloudformation deploy --stack-name kazi-pipeline-identity --template-file bootstrap/workload/pipeline-identity.yml --parameter-overrides OrgPrefix=kazi Environment=$env "GitHubSubjectPrefix=repo:kazinayeem-eng@341929870/aws-workbench@1427661841" --capabilities CAPABILITY_NAMED_IAM --region ap-southeast-2 --profile kazi-$env-admin
   done</pre>
   <div class="prose">
     <p>Expect <code>Successfully created/updated stack - kazi-pipeline-identity</code> twice. The <code>GitHubSubjectPrefix</code> is your repository’s numeric identity, the value you deployed in the setup guide; a wrong one breaks the pipeline’s sign-in. To compare it with what is deployed: <code>aws cloudformation describe-stacks --stack-name kazi-pipeline-identity --query "Stacks[0].Parameters" --output table --region ap-southeast-2 --profile kazi-dev-readonly</code>.</p>
@@ -394,7 +394,7 @@ $ for env in dev prod; do
 
   <div class="callout">
     <span class="kicker">The plan and this guide</span>
-    <p style="margin-top:6px">The <a href="2_Plan_Agentic_AI_Pipeline.html">Build Plan</a> is the map; this guide is the route. The project lives in your public repo <code>kazinayeem-eng/aws-data-platform</code> as <code>projects/apa/</code>, deployed by the platform from the repo setup guide: CloudFormation and GitHub Actions, no SAM, and 12 ADRs (011 and 012 are drafts until you approve the plan).</p>
+    <p style="margin-top:6px">The <a href="2_Plan_Agentic_AI_Pipeline.html">Build Plan</a> is the map; this guide is the route. The project lives in your public repo <code>kazinayeem-eng/aws-workbench</code> as <code>projects/apa/</code>, deployed by the platform from the repo setup guide: CloudFormation and GitHub Actions, no SAM, and 12 ADRs (011 and 012 are drafts until you approve the plan).</p>
   </div>
 </section>
 
@@ -426,7 +426,7 @@ $ docker --version</pre>
     <div class="step"><h4><span class="n">2</span>Start a branch and create the project skeleton</h4>
       <p>The project is a new folder in your existing repo, <code>projects/apa/</code>, next to the <code>sample</code> project from the setup guide. <code>apa</code> stands for Agentic Pipeline Assurance: project names are limited to 20 lowercase characters, and the short name also starts every resource name, such as <code>kazi-dev-apa-memory</code>. Each phase later adds a stack folder under <code>projects/apa/stacks/</code> (<code>00-foundation/</code>, <code>01-pipeline/</code>, …) with its own <code>template.yml</code>, <code>dev.json</code> and <code>prod.json</code>.</p>
       <p class="substep"><strong>1. Start from an up-to-date <code>main</code>:</strong></p>
-      <pre>$ cd ~/dev/aws-data-platform
+      <pre>$ cd ~/dev/aws-workbench
 $ git switch main &amp;&amp; git pull
 $ git switch -c feature/apa-skeleton</pre>
       <p class="subexpect">expect <code>Switched to a new branch 'feature/apa-skeleton'</code></p>
@@ -603,7 +603,7 @@ $ git push -u origin feature/apa-skeleton</pre>
     <div class="step"><h4><span class="n">10</span>The foundation, a hello Lambda and the worker spike (PR 3)</h4>
       <p>This pull request gives the project its first stack and its own deploy workflow, and proves the whole chain — your code → GitHub → OIDC → CloudFormation → a running Lambda. It also sets up Spike C: a <em>cloud</em> Step Functions execution driving code on your <em>Mac</em> (ADR-012).</p>
       <p class="substep"><strong>1. Branch and add the project’s deploy workflow:</strong></p>
-      <pre>$ cd ~/dev/aws-data-platform
+      <pre>$ cd ~/dev/aws-workbench
 $ git switch main &amp;&amp; git pull &amp;&amp; git switch -c feature/apa-foundation
 $ sed 's/sample/apa/g' .github/workflows/deploy-sample.yml &gt; .github/workflows/deploy-apa.yml
 $ grep apa .github/workflows/deploy-apa.yml</pre>

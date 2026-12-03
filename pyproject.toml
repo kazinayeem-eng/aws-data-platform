@@ -1,7 +1,7 @@
 [project]
-name = "aws-data-platform"
+name = "aws-workbench"
 version = "0.1.0"
-description = "AWS data platform infrastructure (CloudFormation)"
+description = "AWS workbench: a company-style AWS platform and the projects built on it"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
