@@ -2,14 +2,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-    <img alt="aws-data-platform: a branch becomes a pull request, passes checks, deploys to dev, waits for your approval, then deploys to prod" src="docs/assets/banner-light.svg" width="100%">
+    <img alt="aws-workbench: a branch becomes a pull request, passes checks, deploys to dev, waits for your approval, then deploys to prod" src="docs/assets/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <h3 align="center">The AWS setup the free tier never showed you,<br>and AI agents that fix a broken data pipeline before breakfast.</h3>
 
 <p align="center">
-  <a href="https://github.com/kazinayeem-eng/aws-data-platform/actions/workflows/deploy-sample.yml"><img alt="Deploy sample workflow status" src="https://img.shields.io/github/actions/workflow/status/kazinayeem-eng/aws-data-platform/deploy-sample.yml?branch=main&label=deploy%20sample&logo=githubactions&logoColor=white&style=flat-square"></a>
+  <a href="https://github.com/kazinayeem-eng/aws-workbench/actions/workflows/deploy-sample.yml"><img alt="Deploy sample workflow status" src="https://img.shields.io/github/actions/workflow/status/kazinayeem-eng/aws-workbench/deploy-sample.yml?branch=main&label=deploy%20sample&logo=githubactions&logoColor=white&style=flat-square"></a>
   <img alt="AWS: three accounts" src="https://img.shields.io/badge/AWS-3%20accounts-FF9900?style=flat-square">
   <img alt="Infrastructure: CloudFormation" src="https://img.shields.io/badge/infra-CloudFormation-E7157B?style=flat-square">
   <img alt="Sign-in: OIDC, no stored keys" src="https://img.shields.io/badge/sign--in-OIDC%20%C2%B7%20no%20keys-1A7F37?style=flat-square">
